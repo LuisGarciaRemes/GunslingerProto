@@ -7,16 +7,52 @@ public class Player : MonoBehaviour
     [SerializeField] private Vector2 curPos;
     [SerializeField] private Vector3 playerOffset;
     [SerializeField] private float m_moveDelay = 0.5f;
+    [SerializeField] private float m_fireRate = 0.5f;
     private float moveTimer = 0.0f;
+    private float fireTimer = 0.0f;
     private bool canMove = true;
+    private bool canFire = true;
+    private Animator m_anim;
+    private Vector3 pendingMovement;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        m_anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void Update()
+    {
+        UpdateMovement();
+        UpdateFire();
+    }
+
+    public void UpdateFire()
+    {
+        if (canFire)
+        {
+            if (Input.GetKey(KeyCode.Space))
+            {
+                canFire = false;
+                m_anim.SetBool("shouldFire", true);
+            }
+        }
+        else
+        {
+            if (fireTimer >= m_fireRate)
+            {
+                canFire = true;
+                fireTimer = 0.0f;
+            }
+            else
+            {
+                fireTimer += Time.deltaTime;
+            }
+        }
+    }
+
+    public void UpdateMovement()
     {
         if (canMove)
         {
@@ -26,9 +62,10 @@ public class Player : MonoBehaviour
                 {
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, 1)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, 1)).IsVacant())
                     {
+                        m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(0, 1);
-                        transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -40,9 +77,10 @@ public class Player : MonoBehaviour
                 {
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, -1)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, -1)).IsVacant())
                     {
+                        m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(0, -1);
-                        transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -54,9 +92,10 @@ public class Player : MonoBehaviour
                 {
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(-1, 0)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(-1, 0)).IsVacant())
                     {
+                        m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(-1, 0);
-                        transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -68,9 +107,10 @@ public class Player : MonoBehaviour
                 {
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(1, 0)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(1, 0)).IsVacant())
                     {
+                        m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(1, 0);
-                        transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -79,7 +119,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            if(moveTimer >= m_moveDelay)
+            if (moveTimer >= m_moveDelay)
             {
                 canMove = true;
                 moveTimer = 0.0f;
@@ -89,5 +129,21 @@ public class Player : MonoBehaviour
                 moveTimer += Time.deltaTime;
             }
         }
+    }
+
+    public void StopFireAnim()
+    {
+        m_anim.SetBool("shouldFire", false);
+    }
+
+    public void StopMoveAnim()
+    {
+        m_anim.SetBool("shouldMove", false);
+    }
+
+    public void MovePlayer()
+    {
+        transform.position = pendingMovement;
+        pendingMovement = Vector3.zero;
     }
 }
