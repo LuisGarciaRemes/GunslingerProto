@@ -142,9 +142,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 8
-        y: 14
-        width: 36
-        height: 54
+        y: 0
+        width: 72
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -162,10 +162,10 @@ TextureImporter:
       name: MegamanMove_1
       rect:
         serializedVersion: 2
-        x: 59
-        y: 14
-        width: 36
-        height: 54
+        x: 110
+        y: 0
+        width: 72
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,10 +183,10 @@ TextureImporter:
       name: MegamanMove_2
       rect:
         serializedVersion: 2
-        x: 108
-        y: 14
-        width: 36
-        height: 54
+        x: 212
+        y: 0
+        width: 72
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -204,10 +204,10 @@ TextureImporter:
       name: MegamanMove_3
       rect:
         serializedVersion: 2
-        x: 158
-        y: 14
-        width: 36
-        height: 54
+        x: 294
+        y: 0
+        width: 72
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private Vector2 curPos;
     [SerializeField] private Vector3 playerOffset;
+    [SerializeField] private Vector3 flippedPlayerOffset;
     [SerializeField] private float m_moveDelay = 0.5f;
     [SerializeField] private float m_fireRate = 0.5f;
     private float moveTimer = 0.0f;
@@ -14,11 +15,13 @@ public class Player : MonoBehaviour
     private bool canFire = true;
     private Animator m_anim;
     private Vector3 pendingMovement;
+    private Vector3 currOffset;
 
     // Start is called before the first frame update
     void Start()
     {
         m_anim = GetComponent<Animator>();
+        currOffset = playerOffset;
     }
 
     // Update is called once per frame
@@ -26,13 +29,14 @@ public class Player : MonoBehaviour
     {
         UpdateMovement();
         UpdateFire();
+        CheckSwitchSides();
     }
 
     public void UpdateFire()
     {
         if (canFire)
         {
-            if (Input.GetKey(KeyCode.Space))
+            if (Input.GetKeyDown(KeyCode.Space))
             {
                 canFire = false;
                 m_anim.SetBool("shouldFire", true);
@@ -65,7 +69,7 @@ public class Player : MonoBehaviour
                         m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(0, 1);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -80,7 +84,7 @@ public class Player : MonoBehaviour
                         m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(0, -1);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -95,7 +99,7 @@ public class Player : MonoBehaviour
                         m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(-1, 0);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -110,7 +114,7 @@ public class Player : MonoBehaviour
                         m_anim.SetBool("shouldMove", true);
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
                         curPos += new Vector2(1, 0);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + playerOffset;
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
                         BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
                         canMove = false;
                     }
@@ -128,6 +132,25 @@ public class Player : MonoBehaviour
             {
                 moveTimer += Time.deltaTime;
             }
+        }
+    }
+
+    public void CheckSwitchSides()
+    {
+        if(Input.GetKeyDown(KeyCode.Tab))
+        {
+            if(GetComponent<SpriteRenderer>().flipX)
+            {
+                GetComponent<SpriteRenderer>().flipX = false;
+                currOffset = playerOffset;             
+            }
+            else
+            {
+                GetComponent<SpriteRenderer>().flipX = true;
+                currOffset = flippedPlayerOffset;
+            }
+
+            transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
         }
     }
 

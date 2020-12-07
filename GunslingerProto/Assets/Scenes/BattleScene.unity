@@ -314,7 +314,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &55477921
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,7 +411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &118450000
 GameObject:
   m_ObjectHideFlags: 0
@@ -702,7 +702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &299566789
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,7 +798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &311775458
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,7 +1251,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 554394457}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.5, y: -1.9, z: 0}
+  m_LocalPosition: {x: -6.1, y: -1.9, z: 0}
   m_LocalScale: {x: 7.5, y: 7.5, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
@@ -1270,7 +1270,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   curPos: {x: 0, y: 1}
-  playerOffset: {x: 0, y: 1.25, z: 0}
+  playerOffset: {x: 1.4, y: 1.25, z: 0}
+  flippedPlayerOffset: {x: -1.42, y: 1.25, z: 0}
   m_moveDelay: 0.35
   m_fireRate: 0.5
 --- !u!95 &554394461
@@ -1469,7 +1470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &1142499085
 GameObject:
   m_ObjectHideFlags: 0
@@ -1804,7 +1805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &1774374331
 GameObject:
   m_ObjectHideFlags: 0
@@ -1901,7 +1902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &1809380866
 GameObject:
   m_ObjectHideFlags: 0
@@ -1998,7 +1999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &1813674996
 GameObject:
   m_ObjectHideFlags: 0
@@ -2177,7 +2178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 0
+  m_isFriendly: 1
 --- !u!1 &2104714511
 GameObject:
   m_ObjectHideFlags: 0
