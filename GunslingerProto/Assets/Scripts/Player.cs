@@ -5,6 +5,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private Vector2 curPos;
+    [SerializeField] private Vector2 pendingPos;
     [SerializeField] private Vector3 playerOffset;
     [SerializeField] private Vector3 flippedPlayerOffset;
     [SerializeField] private float m_moveDelay = 0.5f;
@@ -22,6 +23,7 @@ public class Player : MonoBehaviour
     {
         m_anim = GetComponent<Animator>();
         currOffset = playerOffset;
+        GetComponent<DynamicRenderOrder>().SetRenderOrder();
     }
 
     // Update is called once per frame
@@ -67,10 +69,8 @@ public class Player : MonoBehaviour
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, 1)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, 1)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
-                        curPos += new Vector2(0, 1);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
+                        pendingPos = new Vector2(0, 1);
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
                     }
                 }
@@ -82,10 +82,8 @@ public class Player : MonoBehaviour
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, -1)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(0, -1)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
-                        curPos += new Vector2(0, -1);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
+                        pendingPos = new Vector2(0, -1);
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
                     }
                 }
@@ -97,10 +95,8 @@ public class Player : MonoBehaviour
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(-1, 0)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(-1, 0)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
-                        curPos += new Vector2(-1, 0);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
+                        pendingPos = new Vector2(-1, 0);
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
                     }
                 }
@@ -112,10 +108,8 @@ public class Player : MonoBehaviour
                     if (BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(1, 0)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + new Vector2(1, 0)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(true);
-                        curPos += new Vector2(1, 0);
-                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + currOffset;
-                        BattleManager.m_instance.GetGrid().GetTile(curPos).SetVacant(false);
+                        pendingPos = new Vector2(1, 0);
+                        pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
                     }
                 }
@@ -166,7 +160,12 @@ public class Player : MonoBehaviour
 
     public void MovePlayer()
     {
+        BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(null);
         transform.position = pendingMovement;
+        curPos += pendingPos;
+        BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(this.gameObject);
         pendingMovement = Vector3.zero;
+        pendingPos = Vector2.zero;
+        GetComponent<DynamicRenderOrder>().SetRenderOrder();
     }
 }

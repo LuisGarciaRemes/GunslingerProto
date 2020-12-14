@@ -6,9 +6,18 @@ public class Tile : MonoBehaviour
 {
    [SerializeField] private bool m_isVacant = true;
    [SerializeField] private bool m_isFriendly = true;
+   [SerializeField] private GameObject occupyingObject;
     // Start is called before the first frame update
-  
-  public bool IsVacant()
+
+    private void Start()
+    {
+        if(occupyingObject)
+        {
+            m_isVacant = false;
+        }
+    }
+
+    public bool IsVacant()
     {
         return m_isVacant;
     }
@@ -18,8 +27,17 @@ public class Tile : MonoBehaviour
         return m_isFriendly;
     }
 
-    public void SetVacant(bool i_bool)
+    public void SetOccupyingObject(GameObject i_object)
     {
-        m_isVacant = i_bool;
+        occupyingObject = i_object;
+        if (i_object)
+        {
+            m_isVacant = false;
+        }
+        else
+        {
+            m_isVacant = true;
+        }
     }
+
 }
