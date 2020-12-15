@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     {
         m_anim = GetComponent<Animator>();
         currOffset = playerOffset;
-        GetComponent<DynamicRenderOrder>().SetRenderOrder();
+        GetComponent<DynamicRenderOrder>().SetRenderOrder(-currOffset.y);
     }
 
     // Update is called once per frame
@@ -72,6 +72,8 @@ public class Player : MonoBehaviour
                         pendingPos = new Vector2(0, 1);
                         pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
+                        MovePlayer();
+                        StopMoveAnim();
                     }
                 }
             }
@@ -85,6 +87,8 @@ public class Player : MonoBehaviour
                         pendingPos = new Vector2(0, -1);
                         pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
+                        MovePlayer();
+                        StopMoveAnim();
                     }
                 }
             }
@@ -98,6 +102,8 @@ public class Player : MonoBehaviour
                         pendingPos = new Vector2(-1, 0);
                         pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
+                        MovePlayer();
+                        StopMoveAnim();
                     }
                 }
             }
@@ -111,6 +117,8 @@ public class Player : MonoBehaviour
                         pendingPos = new Vector2(1, 0);
                         pendingMovement = BattleManager.m_instance.GetGrid().GetTile(curPos + pendingPos).transform.position + currOffset;
                         canMove = false;
+                        MovePlayer();
+                        StopMoveAnim();
                     }
                 }
             }
@@ -166,6 +174,6 @@ public class Player : MonoBehaviour
         BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(this.gameObject);
         pendingMovement = Vector3.zero;
         pendingPos = Vector2.zero;
-        GetComponent<DynamicRenderOrder>().SetRenderOrder();
+        GetComponent<DynamicRenderOrder>().SetRenderOrder(-currOffset.y);
     }
 }

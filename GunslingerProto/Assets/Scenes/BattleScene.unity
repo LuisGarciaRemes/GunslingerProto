@@ -1470,8 +1470,8 @@ GameObject:
   - component: {fileID: 554394459}
   - component: {fileID: 554394458}
   - component: {fileID: 554394460}
-  - component: {fileID: 554394461}
   - component: {fileID: 554394462}
+  - component: {fileID: 554394461}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1518,7 +1518,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 4987302582840479982, guid: ec6d75838ccdd2e45a52e16067fdd285,
+  m_Sprite: {fileID: 3415572982255965689, guid: 3deec2f87854fba4092fb18d85ea1e57,
     type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1538,8 +1538,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 554394457}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.95, y: -3, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalPosition: {x: -7.75, y: -2.5, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 3
@@ -1558,10 +1558,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curPos: {x: 0, y: 1}
   pendingPos: {x: 0, y: 0}
-  playerOffset: {x: 0.925, y: 0.8125, z: 0}
-  flippedPlayerOffset: {x: -0.925, y: 0.8125, z: 0}
+  playerOffset: {x: 0.125, y: 1.25, z: 0}
+  flippedPlayerOffset: {x: -0.125, y: 1.25, z: 0}
   m_moveDelay: 0.35
-  m_fireRate: 0.5
+  m_fireRate: 0.8
 --- !u!95 &554394461
 Animator:
   serializedVersion: 3

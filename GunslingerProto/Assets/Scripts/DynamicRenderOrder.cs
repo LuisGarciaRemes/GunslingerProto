@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class DynamicRenderOrder : MonoBehaviour
 {
-    public void SetRenderOrder()
+    public void SetRenderOrder(float yOffset)
     {
-        GetComponent<SpriteRenderer>().sortingOrder = (int) (transform.position.y * -10);
+        GetComponent<SpriteRenderer>().sortingOrder = (int) ((transform.position.y + yOffset )* -10);
     }
 }
