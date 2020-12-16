@@ -40,4 +40,9 @@ public class Tile : MonoBehaviour
         }
     }
 
+    public GameObject GetOccupyingObject()
+    {
+        return occupyingObject;
+    }
+
 }

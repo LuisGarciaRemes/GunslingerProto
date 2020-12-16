@@ -176,4 +176,34 @@ public class Player : MonoBehaviour
         pendingPos = Vector2.zero;
         GetComponent<DynamicRenderOrder>().SetRenderOrder(-currOffset.y);
     }
+
+    public void FireBulltet()
+    {
+        int direction = 0;
+
+        if(currOffset == flippedPlayerOffset)
+        {
+            direction = -1;
+        }
+        else
+        {
+            direction = 1;
+        }
+
+        Tile currTile;
+
+        for (int i = (int) curPos.x + direction; i < BattleManager.m_instance.GetGrid().GetCols();)
+        {
+            Debug.Log("Checking tile at " + i + ", " + curPos.y);
+            currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, curPos.y));
+
+            if(currTile.GetOccupyingObject())
+            {
+                currTile.GetOccupyingObject().GetComponent<SpriteRenderer>().color = Color.red;
+                break;
+            }
+
+            i += direction;
+        }
+    }
 }
