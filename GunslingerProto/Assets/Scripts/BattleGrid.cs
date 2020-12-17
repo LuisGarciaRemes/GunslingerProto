@@ -33,6 +33,13 @@ public class BattleGrid : MonoBehaviour
 
     public Tile GetTile(Vector2 i_tile)
     {
-        return tiles[(int)(i_tile.x * rows + i_tile.y)];
+        int num = (int)(i_tile.x * rows + i_tile.y);
+
+        if (num >= tiles.Length || num < 0)
+        {
+            return null;
+        }
+
+        return tiles[num];
     }
 }

@@ -139,7 +139,7 @@ public class Player : MonoBehaviour
 
     public void CheckSwitchSides()
     {
-        if(Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.Tab) && !m_anim.GetBool("shouldFire"))
         {
             if(GetComponent<SpriteRenderer>().flipX)
             {
@@ -194,8 +194,12 @@ public class Player : MonoBehaviour
 
         for (int i = (int) curPos.x + direction; i < BattleManager.m_instance.GetGrid().GetCols();)
         {
-            Debug.Log("Checking tile at " + i + ", " + curPos.y);
             currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, curPos.y));
+
+            if(!currTile)
+            {
+                break;
+            }
 
             if(currTile.GetOccupyingObject())
             {
