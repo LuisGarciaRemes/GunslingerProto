@@ -17,6 +17,7 @@ public class Player : MonoBehaviour
     private Animator m_anim;
     private Vector3 pendingMovement;
     private Vector3 currOffset;
+    [SerializeField] private HealthBar m_healthBar;
 
     // Start is called before the first frame update
     void Start()
@@ -24,6 +25,7 @@ public class Player : MonoBehaviour
         m_anim = GetComponent<Animator>();
         currOffset = playerOffset;
         GetComponent<DynamicRenderOrder>().SetRenderOrder(-currOffset.y);
+        m_healthBar.Initialize(100.0f);
     }
 
     // Update is called once per frame
@@ -203,7 +205,11 @@ public class Player : MonoBehaviour
 
             if(currTile.GetOccupyingObject())
             {
-                currTile.GetOccupyingObject().GetComponent<SpriteRenderer>().color = Color.red;
+               if(currTile.GetOccupyingObject().GetComponent<HealthBar>())
+                {
+                    currTile.GetOccupyingObject().GetComponent<HealthBar>().ModifyHealth(-1.0f);
+                }
+
                 break;
             }
 
