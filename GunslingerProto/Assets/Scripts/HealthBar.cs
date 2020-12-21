@@ -46,10 +46,9 @@ public class HealthBar : MonoBehaviour
         return m_maxHealth;
     }
 
-    public void Initialize(float i_max)
+    public void Initialize()
     {
-        m_maxHealth = i_max;
-        m_currHealth = i_max;
+        m_currHealth = m_maxHealth;
         ModifyHealth(0.0f);
     }
 }

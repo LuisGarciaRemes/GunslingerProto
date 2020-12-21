@@ -18,14 +18,16 @@ public class Player : MonoBehaviour
     private Vector3 pendingMovement;
     private Vector3 currOffset;
     [SerializeField] private HealthBar m_healthBar;
+    private DynamicRenderOrder m_orderScript;
 
     // Start is called before the first frame update
     void Start()
     {
         m_anim = GetComponent<Animator>();
         currOffset = playerOffset;
-        GetComponent<DynamicRenderOrder>().SetRenderOrder(-currOffset.y);
-        m_healthBar.Initialize(100.0f);
+        m_orderScript = GetComponent<DynamicRenderOrder>();
+        m_orderScript.SetRenderOrder(-currOffset.y);
+        m_healthBar.Initialize();
     }
 
     // Update is called once per frame
@@ -176,7 +178,7 @@ public class Player : MonoBehaviour
         BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(this.gameObject);
         pendingMovement = Vector3.zero;
         pendingPos = Vector2.zero;
-        GetComponent<DynamicRenderOrder>().SetRenderOrder(-currOffset.y);
+        m_orderScript.SetRenderOrder(-currOffset.y);
     }
 
     public void FireBulltet()
