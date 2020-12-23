@@ -6,6 +6,7 @@ public class BattleManager : MonoBehaviour
 {
     public static BattleManager m_instance;
     [SerializeField] private BattleGrid m_grid;
+    [SerializeField] private Player m_player;
 
     private void Awake()
     {
@@ -19,5 +20,10 @@ public class BattleManager : MonoBehaviour
     public BattleGrid GetGrid()
     {
         return m_grid;
+    }
+
+    public Player GetPlayer()
+    {
+        return m_player;
     }
 }

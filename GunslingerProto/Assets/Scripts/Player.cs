@@ -218,4 +218,9 @@ public class Player : MonoBehaviour
             i += direction;
         }
     }
+
+    public Vector2 GetPosition()
+    {
+        return curPos;
+    }
 }

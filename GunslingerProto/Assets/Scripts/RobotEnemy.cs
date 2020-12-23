@@ -12,7 +12,6 @@ public class RobotEnemy : MonoBehaviour
     [SerializeField] private Vector3 spriteOffset;
     private Animator m_anim;
 
-    bool test = true;
     void Start()
     {
         m_anim = GetComponent<Animator>();
@@ -28,17 +27,13 @@ public class RobotEnemy : MonoBehaviour
     {
         if(m_healthBar.IsDead())
         {
+            BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(null);
             Destroy(this.gameObject);
         }
 
-        if(Random.Range(0,101) >= 99)
+      if(!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && BattleManager.m_instance.GetPlayer().GetPosition().y == curPos.y)
         {
-            //Move();
-            if(!m_anim.GetBool("IsShooting") && test)
-            {
-                m_anim.SetBool("IsShooting", true);
-                test = false;
-            }
+            m_anim.SetBool("IsFlashing", true);
         }
     }
 
@@ -91,4 +86,35 @@ public class RobotEnemy : MonoBehaviour
     {
         m_anim.SetBool("IsShooting", false);
     }
+
+    public void Fire()
+    {
+        Tile currTile;
+
+        for (int i = (int)curPos.x -1; i < BattleManager.m_instance.GetGrid().GetCols(); i--)
+        {
+            currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, curPos.y));
+
+            if (!currTile)
+            {
+                break;
+            }
+
+            if (currTile.GetOccupyingObject())
+            {
+                if (currTile.GetOccupyingObject().GetComponent<HealthBar>())
+                {
+                    currTile.GetOccupyingObject().GetComponent<HealthBar>().ModifyHealth(-5.0f);
+                }
+
+                break;
+            }
+        }
+    }
+    public void StopFlashing()
+    {
+        m_anim.SetBool("IsFlashing", false);
+        m_anim.SetBool("IsShooting", true);
+    }
+
 }
