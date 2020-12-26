@@ -6,12 +6,12 @@ public class Tile : MonoBehaviour
 {
    [SerializeField] private bool m_isVacant = true;
    [SerializeField] private bool m_isFriendly = true;
-   [SerializeField] private GameObject occupyingObject;
+   [SerializeField] private GameObject m_occupyingObject;
     // Start is called before the first frame update
 
     private void Start()
     {
-        if(occupyingObject)
+        if(m_occupyingObject)
         {
             m_isVacant = false;
         }
@@ -29,7 +29,7 @@ public class Tile : MonoBehaviour
 
     public void SetOccupyingObject(GameObject i_object)
     {
-        occupyingObject = i_object;
+        m_occupyingObject = i_object;
         if (i_object)
         {
             m_isVacant = false;
@@ -42,7 +42,7 @@ public class Tile : MonoBehaviour
 
     public GameObject GetOccupyingObject()
     {
-        return occupyingObject;
+        return m_occupyingObject;
     }
 
 }

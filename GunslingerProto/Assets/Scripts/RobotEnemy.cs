@@ -8,8 +8,11 @@ public class RobotEnemy : MonoBehaviour
 
     [SerializeField] private HealthBar m_healthBar;
     private DynamicRenderOrder m_orderScript;
-    [SerializeField] private Vector2 curPos;
-    [SerializeField] private Vector3 spriteOffset;
+    [SerializeField] private Vector2 m_curPos;
+    [SerializeField] private Vector3 m_spriteOffset;
+    [SerializeField] private float m_moveDelay = 1.0f;
+    [SerializeField] private float m_moveTimer = 0.0f;
+    [SerializeField] private bool m_canMove = false;
     private Animator m_anim;
 
     void Start()
@@ -17,69 +20,84 @@ public class RobotEnemy : MonoBehaviour
         m_anim = GetComponent<Animator>();
         m_healthBar.Initialize();
         m_orderScript = GetComponent<DynamicRenderOrder>();
-        transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + spriteOffset;
-        BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(this.gameObject);
-        m_orderScript.SetRenderOrder(-spriteOffset.y);
+        transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_spriteOffset;
+        BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
+        m_orderScript.SetRenderOrder(-m_spriteOffset.y);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(m_healthBar.IsDead())
+        if (m_healthBar.IsDead())
         {
-            BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(null);
+            BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(null);
             Destroy(this.gameObject);
         }
 
-      if(!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && BattleManager.m_instance.GetPlayer().GetPosition().y == curPos.y)
+        if (!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && BattleManager.m_instance.GetPlayer().GetPosition().y == m_curPos.y)
         {
             m_anim.SetBool("IsFlashing", true);
         }
-    }
 
-    void Move()
-    {
-        Vector2 movement = new Vector2(0,0);
-
-        switch(Random.Range(0,4))
+        if (!m_canMove)
         {
-            case 0:
-                movement = new Vector2(1,0);
-                break;
-            case 1:
-                movement = new Vector2(-1, 0);
-                break;
-            case 2:
-                movement = new Vector2(0, -1);
-                break;
-            case 3:
-                movement = new Vector2(0, 1);
-                break;
-            default:
-                break;
-        }
-
-        if(curPos.x + movement.x < BattleManager.m_instance.GetGrid().GetCols() - 1 && curPos.x + movement.x >= 0 && curPos.y + movement.y < BattleManager.m_instance.GetGrid().GetRows() - 1 && curPos.y + movement.y >= 0)
-        {
-            if(BattleManager.m_instance.GetGrid().GetTile(curPos + movement).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(curPos + movement).IsVacant())
+            if (m_moveTimer >= m_moveDelay)
             {
-                curPos += movement;
-                transform.position = BattleManager.m_instance.GetGrid().GetTile(curPos).transform.position + spriteOffset;
-                BattleManager.m_instance.GetGrid().GetTile(curPos).SetOccupyingObject(this.gameObject);
+                m_canMove = true;
+                m_moveTimer = 0.0f;
+            }
+            else
+            {
+                m_moveTimer += Time.deltaTime;
             }
         }
 
-        m_orderScript.SetRenderOrder(-spriteOffset.y);
+        if (m_canMove && !m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting"))
+        {
+            if (BattleManager.m_instance.GetPlayer().GetPosition().y != m_curPos.y)
+            {              
+                SeekLineOfSight();            
+            }
+        }
+     
     }
 
-    public void ShiftX(float x)
+    void SeekLineOfSight()
     {
-        transform.position += new Vector3(x,0.0f,0.0f);
+        Vector2 movement = new Vector2(0, 0);
+
+        if (BattleManager.m_instance.GetPlayer().GetPosition().y > m_curPos.y)
+        {
+            movement.y = 1;
+        }
+        else if (BattleManager.m_instance.GetPlayer().GetPosition().y < m_curPos.y)
+        {
+            movement.y = -1;
+        }
+
+        if (m_curPos.y + movement.y < BattleManager.m_instance.GetGrid().GetRows() - 1 && m_curPos.y + movement.y >= 0)
+        {
+            if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsVacant())
+            {
+                BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(null);
+                m_curPos += movement;
+                transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_spriteOffset;
+                BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
+                m_canMove = false;
+            }
+        }
+
+        m_orderScript.SetRenderOrder(-m_spriteOffset.y);
     }
 
-    public void ShiftY(float y)
+    public void ShiftX(float i_x)
     {
-        transform.position += new Vector3(0.0f, y, 0.0f);
+        transform.position += new Vector3(i_x, 0.0f, 0.0f);
+    }
+
+    public void ShiftY(float i_y)
+    {
+        transform.position += new Vector3(0.0f, i_y, 0.0f);
     }
 
     public void StopShooting()
@@ -91,9 +109,9 @@ public class RobotEnemy : MonoBehaviour
     {
         Tile currTile;
 
-        for (int i = (int)curPos.x -1; i < BattleManager.m_instance.GetGrid().GetCols(); i--)
+        for (int i = (int)m_curPos.x - 1; i < BattleManager.m_instance.GetGrid().GetCols(); i--)
         {
-            currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, curPos.y));
+            currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, m_curPos.y));
 
             if (!currTile)
             {

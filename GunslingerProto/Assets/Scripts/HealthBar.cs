@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private GameObject HealthBarFill;
+    [SerializeField] private GameObject m_healthBarFill;
     [SerializeField] private float m_maxHealth = 0;
     [SerializeField] private float m_currHealth = 0;
     [SerializeField] private bool m_isDead = false;
@@ -23,7 +23,7 @@ public class HealthBar : MonoBehaviour
             m_isDead = true;
         }
 
-        HealthBarFill.transform.localScale = new Vector2((m_currHealth / m_maxHealth), 1.0f);
+        m_healthBarFill.transform.localScale = new Vector2((m_currHealth / m_maxHealth), 1.0f);
     }
 
     public bool IsDead()
