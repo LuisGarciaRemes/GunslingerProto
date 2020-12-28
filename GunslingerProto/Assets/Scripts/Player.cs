@@ -64,7 +64,7 @@ public class Player : MonoBehaviour
 
     public void UpdateMovement()
     {
-        if (m_canMove)
+        if (m_canMove && !m_anim.GetBool("shouldFire"))
         {
             if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
@@ -163,6 +163,7 @@ public class Player : MonoBehaviour
     public void StopFireAnim()
     {
         m_anim.SetBool("shouldFire", false);
+        m_canMove = false;
     }
 
     public void StopMoveAnim()

@@ -36,6 +36,7 @@ public class RobotEnemy : MonoBehaviour
 
         if (!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && BattleManager.m_instance.GetPlayer().GetPosition().y == m_curPos.y)
         {
+            CheckFlip();
             m_anim.SetBool("IsFlashing", true);
         }
 
@@ -53,9 +54,10 @@ public class RobotEnemy : MonoBehaviour
         }
 
         if (m_canMove && !m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting"))
-        {
+        {          
             if (BattleManager.m_instance.GetPlayer().GetPosition().y != m_curPos.y)
-            {              
+            {
+                CheckFlip();
                 SeekLineOfSight();            
             }
         }
@@ -73,7 +75,7 @@ public class RobotEnemy : MonoBehaviour
         else if (BattleManager.m_instance.GetPlayer().GetPosition().y < m_curPos.y)
         {
             movement.y = -1;
-        }
+        }    
 
         if (m_curPos.y + movement.y < BattleManager.m_instance.GetGrid().GetRows() - 1 && m_curPos.y + movement.y >= 0)
         {
@@ -92,6 +94,11 @@ public class RobotEnemy : MonoBehaviour
 
     public void ShiftX(float i_x)
     {
+        if(!GetComponent<SpriteRenderer>().flipX)
+        {
+            i_x *= -1;
+        }
+
         transform.position += new Vector3(i_x, 0.0f, 0.0f);
     }
 
@@ -103,13 +110,25 @@ public class RobotEnemy : MonoBehaviour
     public void StopShooting()
     {
         m_anim.SetBool("IsShooting", false);
+        m_canMove = false;
     }
 
     public void Fire()
     {
+        int direction = 0;
+
+        if (GetComponent<SpriteRenderer>().flipX)
+        {
+            direction = -1;
+        }
+        else
+        {
+            direction = 1;
+        }
+
         Tile currTile;
 
-        for (int i = (int)m_curPos.x - 1; i < BattleManager.m_instance.GetGrid().GetCols(); i--)
+        for (int i = (int)m_curPos.x + direction; i < BattleManager.m_instance.GetGrid().GetCols();)
         {
             currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, m_curPos.y));
 
@@ -127,12 +146,30 @@ public class RobotEnemy : MonoBehaviour
 
                 break;
             }
+
+            i += direction;
         }
     }
     public void StopFlashing()
     {
         m_anim.SetBool("IsFlashing", false);
         m_anim.SetBool("IsShooting", true);
+    }
+
+    public void CheckFlip()
+    {
+        if (BattleManager.m_instance.GetPlayer().GetPosition().x > m_curPos.x && GetComponent<SpriteRenderer>().flipX)
+        {
+            GetComponent<SpriteRenderer>().flipX = false;
+        }
+        else if (BattleManager.m_instance.GetPlayer().GetPosition().x < m_curPos.x && !GetComponent<SpriteRenderer>().flipX)
+        {
+            GetComponent<SpriteRenderer>().flipX = true;
+        }
+        else
+        {
+
+        }
     }
 
 }
