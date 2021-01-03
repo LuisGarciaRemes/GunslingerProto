@@ -5,7 +5,6 @@ using UnityEngine;
 public class Tile : MonoBehaviour
 {
    [SerializeField] private bool m_isVacant = true;
-   [SerializeField] private bool m_isFriendly = true;
    [SerializeField] private GameObject m_occupyingObject;
     // Start is called before the first frame update
 
@@ -20,11 +19,6 @@ public class Tile : MonoBehaviour
     public bool IsVacant()
     {
         return m_isVacant;
-    }
-
-    public bool IsFriendly()
-    {
-        return m_isFriendly;
     }
 
     public void SetOccupyingObject(GameObject i_object)

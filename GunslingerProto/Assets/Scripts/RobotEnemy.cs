@@ -45,7 +45,6 @@ public class RobotEnemy : MonoBehaviour
             if (m_moveTimer >= m_moveDelay)
             {
                 m_canMove = true;
-                m_moveTimer = 0.0f;
             }
             else
             {
@@ -75,18 +74,34 @@ public class RobotEnemy : MonoBehaviour
         else if (BattleManager.m_instance.GetPlayer().GetPosition().y < m_curPos.y)
         {
             movement.y = -1;
-        }    
-
-        if (m_curPos.y + movement.y < BattleManager.m_instance.GetGrid().GetRows() - 1 && m_curPos.y + movement.y >= 0)
+        }
+        
+        if((BattleManager.m_instance.GetPlayer().GetPosition().x == m_curPos.x && BattleManager.m_instance.GetPlayer().GetPosition().y == m_curPos.y) || !BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsVacant())
         {
-            if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsVacant())
+            movement.y = 0;
+            switch (Random.Range(0,2))
+            {
+                case 0:
+                    movement.x = -1;
+                    break;
+                case 1:
+                    movement.x = 1;
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        if (m_curPos.y + movement.y < BattleManager.m_instance.GetGrid().GetRows() && m_curPos.y + movement.y >= 0 && m_curPos.x + movement.x >= 0 && m_curPos.x + movement.x < BattleManager.m_instance.GetGrid().GetCols())
+        {
+            if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsVacant())
             {
                 BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(null);
                 m_curPos += movement;
                 transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_spriteOffset;
                 BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
-                m_canMove = false;
-            }
+                StartMoveTimer();
+            }         
         }
 
         m_orderScript.SetRenderOrder(-m_spriteOffset.y);
@@ -110,7 +125,7 @@ public class RobotEnemy : MonoBehaviour
     public void StopShooting()
     {
         m_anim.SetBool("IsShooting", false);
-        m_canMove = false;
+        StartMoveTimer();
     }
 
     public void Fire()
@@ -166,10 +181,12 @@ public class RobotEnemy : MonoBehaviour
         {
             GetComponent<SpriteRenderer>().flipX = true;
         }
-        else
-        {
+    }
 
-        }
+    private void StartMoveTimer()
+    {
+        m_moveTimer = 0.0f;
+        m_canMove = false;
     }
 
 }

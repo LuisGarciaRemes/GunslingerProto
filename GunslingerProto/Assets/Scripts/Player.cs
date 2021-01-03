@@ -70,7 +70,7 @@ public class Player : MonoBehaviour
             {
                 if (m_curPos.y < BattleManager.m_instance.GetGrid().GetRows() - 1)
                 {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, 1)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, 1)).IsVacant())
+                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, 1)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
                         m_pendingPos = new Vector2(0, 1);
@@ -85,7 +85,7 @@ public class Player : MonoBehaviour
             {
                 if (m_curPos.y > 0)
                 {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, -1)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, -1)).IsVacant())
+                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, -1)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
                         m_pendingPos = new Vector2(0, -1);
@@ -100,7 +100,7 @@ public class Player : MonoBehaviour
             {
                 if (m_curPos.x > 0)
                 {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(-1, 0)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(-1, 0)).IsVacant())
+                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(-1, 0)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
                         m_pendingPos = new Vector2(-1, 0);
@@ -115,7 +115,7 @@ public class Player : MonoBehaviour
             {
                 if (m_curPos.x < BattleManager.m_instance.GetGrid().GetCols() - 1)
                 {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(1, 0)).IsFriendly() && BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(1, 0)).IsVacant())
+                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(1, 0)).IsVacant())
                     {
                         m_anim.SetBool("shouldMove", true);
                         m_pendingPos = new Vector2(1, 0);

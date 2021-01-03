@@ -216,7 +216,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &50545969
 GameObject:
@@ -313,7 +312,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &55477921
 GameObject:
@@ -410,7 +408,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &118450000
 GameObject:
@@ -507,7 +504,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &171838320 stripped
 GameObject:
@@ -610,7 +606,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &221722794
 GameObject:
@@ -707,7 +702,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &236637371
 GameObject:
@@ -898,7 +892,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &311775458
 GameObject:
@@ -995,7 +988,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &374441158
 GameObject:
@@ -1078,7 +1070,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &381307576
 SpriteRenderer:
@@ -1319,7 +1310,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &466034673
 GameObject:
@@ -1416,7 +1406,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
@@ -1698,7 +1687,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &639181402
 SpriteRenderer:
@@ -1876,7 +1864,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &680454174
 SpriteRenderer:
@@ -2231,7 +2218,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &863217022
 SpriteRenderer:
@@ -2378,7 +2364,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &982082234
 GameObject:
@@ -2425,7 +2410,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &982082237
 SpriteRenderer:
@@ -2522,7 +2506,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1058191932
 SpriteRenderer:
@@ -2669,7 +2652,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 0
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 554394457}
 --- !u!1 &1169346389
 GameObject:
@@ -2810,7 +2792,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1184578384
 SpriteRenderer:
@@ -3082,7 +3063,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1284945121
 SpriteRenderer:
@@ -3179,7 +3159,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 1228915449}
 --- !u!212 &1321189281
 SpriteRenderer:
@@ -3276,7 +3255,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1327386440
 SpriteRenderer:
@@ -3373,7 +3351,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1349637960
 SpriteRenderer:
@@ -3776,7 +3753,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1694624704
 SpriteRenderer:
@@ -3923,7 +3899,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &1759877200
 GameObject:
@@ -4122,7 +4097,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &1766253754
 SpriteRenderer:
@@ -4269,7 +4243,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &1774374331
 GameObject:
@@ -4366,7 +4339,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &1809380866
 GameObject:
@@ -4463,7 +4435,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 236637371}
 --- !u!1 &1813674996
 GameObject:
@@ -4676,7 +4647,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!1 &2092032097
 GameObject:
@@ -4723,7 +4693,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
 --- !u!212 &2092032100
 SpriteRenderer:
@@ -4870,5 +4839,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_isVacant: 1
-  m_isFriendly: 1
   m_occupyingObject: {fileID: 0}
