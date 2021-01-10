@@ -1595,6 +1595,8 @@ MonoBehaviour:
   m_moveDelay: 0.35
   m_fireRate: 0.8
   m_healthBar: {fileID: 554394463}
+  dynamite: {fileID: 3892442309068972654, guid: a7daad552ceb3ad499e27d535105df90,
+    type: 3}
 --- !u!95 &554394461
 Animator:
   serializedVersion: 3

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,6 +20,7 @@ public class Player : MonoBehaviour
     private Vector3 m_currOffset;
     [SerializeField] private HealthBar m_healthBar;
     private DynamicRenderOrder m_orderScript;
+    [SerializeField] private GameObject dynamite;
 
     // Start is called before the first frame update
     void Start()
@@ -36,6 +38,20 @@ public class Player : MonoBehaviour
         UpdateMovement();
         UpdateFire();
         CheckSwitchSides();
+        UpdateThrowDynamite();
+    }
+
+    private void UpdateThrowDynamite()
+    {
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+           GameObject temp = Instantiate(dynamite, BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position, new Quaternion());
+
+            if(m_currOffset == m_flippedPlayerOffset)
+            {
+                temp.GetComponent<DynamiteStick>().flipdirection();
+            }
+        }
     }
 
     public void UpdateFire()
