@@ -47,10 +47,17 @@ public class Player : MonoBehaviour
         {
            GameObject temp = Instantiate(dynamite, BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position, new Quaternion());
 
+            Vector2 tempVec;
+            tempVec.x = 3;
+            tempVec.y = 0;
+
             if(m_currOffset == m_flippedPlayerOffset)
             {
                 temp.GetComponent<DynamiteStick>().flipdirection();
+                tempVec.x = -3;
             }
+
+            temp.GetComponent<DynamiteStick>().SetDamagePos(m_curPos + tempVec);
         }
     }
 

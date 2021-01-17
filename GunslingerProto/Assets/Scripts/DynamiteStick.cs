@@ -6,13 +6,16 @@ public class DynamiteStick : MonoBehaviour
 {
 
     [SerializeField] private Vector2 m_velocity = new Vector2 (1.0f,13.5f);
-    private float m_time = 0.15f;
+    private float m_time = 0.10f;
     private Vector2 m_initPos;
     [SerializeField] private float m_gravity = -9;
     bool m_check = false;
     [SerializeField] private float m_rotSpeed = 5;
     [SerializeField] private GameObject m_explosion;
     private Vector2 m_damagePos = new Vector2();
+    [SerializeField] private Vector3 m_explosionscale;
+    [SerializeField] private Vector2 m_damageDim;
+    [SerializeField] private int m_dmg = 5;
 
     // Start is called before the first frame update
     void Start()
@@ -40,7 +43,9 @@ public class DynamiteStick : MonoBehaviour
         }
         else
         {
-            Instantiate(m_explosion, transform.position, new Quaternion());
+            GameObject temp = Instantiate(m_explosion, transform.position, new Quaternion());
+            temp.GetComponent<Explosion>().SetStats(m_damagePos,(int) m_damageDim.y, (int) m_damageDim.x, m_dmg);
+            temp.transform.localScale = m_explosionscale;
             Destroy(this.gameObject);
         }
     }
@@ -52,6 +57,6 @@ public class DynamiteStick : MonoBehaviour
 
     public void SetDamagePos(Vector2 i_pos)
     {
-
+        m_damagePos = i_pos;
     }
 }

@@ -95,8 +95,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47cff3d2a91ed664eb8cbca5c2d84554, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_velocity: {x: 6.75, y: 15}
-  m_gravity: -30
+  m_velocity: {x: 6.75, y: 18}
+  m_gravity: -36
   m_rotSpeed: -1
   m_explosion: {fileID: 1588593197362718518, guid: a4a2dae60e0e286488777d071cc8ec41,
     type: 3}
+  m_explosionscale: {x: 1.25, y: 1.25, z: 1}
+  m_damageDim: {x: 0, y: 0}
+  m_dmg: 5
