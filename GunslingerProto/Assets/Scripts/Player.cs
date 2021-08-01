@@ -207,6 +207,7 @@ public class Player : MonoBehaviour
 
     public void FireBulltet()
     {
+        MusicManager.m_instance.PlaySingleRifle();
         int direction = 0;
 
         if(m_currOffset == m_flippedPlayerOffset)

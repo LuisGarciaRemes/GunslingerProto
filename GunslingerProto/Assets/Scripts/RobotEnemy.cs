@@ -36,8 +36,9 @@ public class RobotEnemy : MonoBehaviour
 
         if (!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && BattleManager.m_instance.GetPlayer().GetPosition().y == m_curPos.y)
         {
-            CheckFlip();
+            CheckFlip();      
             m_anim.SetBool("IsFlashing", true);
+            StartCoroutine(PlayWarningAfterDelay(0.5f));
         }
 
         if (!m_canMove)
@@ -130,6 +131,7 @@ public class RobotEnemy : MonoBehaviour
 
     public void Fire()
     {
+        MusicManager.m_instance.PlayMultiShot();
         int direction = 0;
 
         if (GetComponent<SpriteRenderer>().flipX)
@@ -187,6 +189,12 @@ public class RobotEnemy : MonoBehaviour
     {
         m_moveTimer = 0.0f;
         m_canMove = false;
+    }
+
+    IEnumerator PlayWarningAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        MusicManager.m_instance.PlayWarning();
     }
 
 }
