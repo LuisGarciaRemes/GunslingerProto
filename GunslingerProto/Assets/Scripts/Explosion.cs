@@ -33,9 +33,10 @@ public class Explosion : MonoBehaviour
 
                 if (currTile && currTile.GetOccupyingObject())
                 {
-                    if (currTile.GetOccupyingObject().GetComponent<HealthBar>())
+                    var bar = currTile.GetOccupyingObject()?.GetComponent<HealthBar>();
+                    if (bar)
                     {
-                        currTile.GetOccupyingObject().GetComponent<HealthBar>().ModifyHealth(-m_dmg);
+                        bar.ModifyHealth(-m_dmg);
                     }
                 }
             }

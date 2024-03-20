@@ -225,7 +225,7 @@ TextureImporter:
       213: -8058523343476343493
     second: robosheet_73
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -245,6 +245,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -253,9 +255,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -276,10 +278,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -331,6 +337,30 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -1908,6 +1938,81 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      robosheet_0: 7667829429862558257
+      robosheet_1: -1196715677215007247
+      robosheet_10: 7703937056476971837
+      robosheet_11: -2448425563413056390
+      robosheet_12: 6890319445645340286
+      robosheet_13: 3630433024140998614
+      robosheet_14: 5584800410177372080
+      robosheet_15: -1139679327383823608
+      robosheet_16: -3479723471224111096
+      robosheet_17: -3264517267170565599
+      robosheet_18: -6119056008732948779
+      robosheet_19: 7822595360160944394
+      robosheet_2: 165122206212441383
+      robosheet_20: -6288634608211784420
+      robosheet_21: 548382557720931435
+      robosheet_22: -7202016730091302159
+      robosheet_23: -5231133541342143146
+      robosheet_24: -1157744674645484214
+      robosheet_25: -7127195457160704198
+      robosheet_26: -4626292270671455083
+      robosheet_27: -6108174360127683389
+      robosheet_28: 582757886111217796
+      robosheet_29: -512239236412714272
+      robosheet_3: 449825064472372590
+      robosheet_30: 2632290879275875952
+      robosheet_31: -8251800254691265241
+      robosheet_32: 2225182570602987804
+      robosheet_33: -1484402313466954350
+      robosheet_34: -3008136474905378284
+      robosheet_35: -8641634374254201341
+      robosheet_36: -6926268647523882341
+      robosheet_37: 7223811126543807024
+      robosheet_38: -8877514855576613781
+      robosheet_39: -2696593907649088540
+      robosheet_4: 6785870387107687395
+      robosheet_40: 1354126981596405764
+      robosheet_41: -5335301889865208250
+      robosheet_42: 7757873396808031142
+      robosheet_43: -3907589937830573492
+      robosheet_44: 697167196076477971
+      robosheet_45: 2407532719294397364
+      robosheet_46: 7604405333250965778
+      robosheet_47: -6603051078227677349
+      robosheet_48: -4811891019061372433
+      robosheet_49: -4463525220778756201
+      robosheet_5: -9003309377685874121
+      robosheet_50: 4337402956492734810
+      robosheet_51: -7714693134124162422
+      robosheet_52: 2347371781557619074
+      robosheet_53: 9006846451554124516
+      robosheet_54: -3710487156808191417
+      robosheet_55: -2389280784482424497
+      robosheet_56: 317046859637060344
+      robosheet_57: 5040911647583871381
+      robosheet_58: 6171663237594349784
+      robosheet_59: 4078307967617065423
+      robosheet_6: 7730080166690812971
+      robosheet_60: -4164902422592149328
+      robosheet_61: -8872126907621344728
+      robosheet_62: -8967186022051760041
+      robosheet_63: 1164168848208151064
+      robosheet_64: -8588327382050563294
+      robosheet_65: 6834145730273228780
+      robosheet_66: -3536094019864079545
+      robosheet_67: 4734870111352752487
+      robosheet_68: 5928016493621298026
+      robosheet_69: -5542828014772471938
+      robosheet_7: -796788910766600244
+      robosheet_70: 4293473704621928247
+      robosheet_71: 8704136494885473107
+      robosheet_72: 3145097068179483013
+      robosheet_73: -8058523343476343493
+      robosheet_8: 8878796558607844367
+      robosheet_9: 6217097338748253968
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

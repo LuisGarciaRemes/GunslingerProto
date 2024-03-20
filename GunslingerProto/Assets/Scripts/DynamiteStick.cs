@@ -7,11 +7,11 @@ public class DynamiteStick : MonoBehaviour
 
     [SerializeField] private Vector2 m_velocity = new Vector2 (1.0f,13.5f);
     private float m_time = 0.10f;
-    private Vector2 m_initPos;
+    private Vector3 m_initPos;
     [SerializeField] private float m_gravity = -9;
     bool m_check = false;
     [SerializeField] private float m_rotSpeed = 5;
-    [SerializeField] private GameObject m_explosion;
+    [SerializeField] private Explosion m_explosion;
     private Vector2 m_damagePos = new Vector2();
     [SerializeField] private Vector3 m_explosionscale;
     [SerializeField] private Vector2 m_damageDim;
@@ -29,10 +29,9 @@ public class DynamiteStick : MonoBehaviour
         if (!m_check || (m_check && transform.position.y >= m_initPos.y))
         {
             m_time += Time.deltaTime;
-            Vector2 newPos;
-            newPos.x = m_initPos.x + (m_velocity.x * m_time);
-            newPos.y = m_initPos.y + (m_velocity.y * m_time) + (.5f * m_gravity * (m_time * m_time));
+            Vector3 newPos = new Vector3(m_initPos.x + (m_velocity.x * m_time),m_initPos.y + (m_velocity.y * m_time) + (.5f * m_gravity * (m_time * m_time)),transform.position.z);
             transform.position = newPos;
+            
             if(!m_check)
             {
                 m_check = true;
@@ -43,8 +42,8 @@ public class DynamiteStick : MonoBehaviour
         }
         else
         {
-            GameObject temp = Instantiate(m_explosion, transform.position, new Quaternion());
-            temp.GetComponent<Explosion>().SetStats(m_damagePos,(int) m_damageDim.y, (int) m_damageDim.x, m_dmg);
+            Explosion temp = Instantiate(m_explosion, transform.position, new Quaternion());
+            temp.SetStats(m_damagePos,(int) m_damageDim.y, (int) m_damageDim.x, m_dmg);
             temp.transform.localScale = m_explosionscale;
             Destroy(this.gameObject);
         }

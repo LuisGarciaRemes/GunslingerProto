@@ -4,10 +4,18 @@ using UnityEngine;
 
 public class StaticRenderOrder : MonoBehaviour
 {
-    // Start is called before the first frame update
+    [SerializeField] private bool m_3D = false;
+
     void Start()
     {
-        GetComponent<SpriteRenderer>().sortingOrder =(int) (transform.position.y * -10);
+        if (m_3D)
+        {
+            GetComponent<SpriteRenderer>().sortingOrder =(int) (transform.position.z * -10); 
+        }
+        else
+        {
+            GetComponent<SpriteRenderer>().sortingOrder =(int) (transform.position.y * -10);
+        }
     }
 
 }

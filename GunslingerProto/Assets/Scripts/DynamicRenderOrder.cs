@@ -1,11 +1,29 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DynamicRenderOrder : MonoBehaviour
 {
-    public void SetRenderOrder(float m_yOffset)
+    [SerializeField] private bool m_3D = false;
+    private SpriteRenderer m_Rendered;
+    public void SetRenderOrder(float inYOffset, float inZOffset)
     {
-        GetComponent<SpriteRenderer>().sortingOrder = (int) ((transform.position.y + m_yOffset )* -10);
+        if (m_Rendered)
+        {
+            if (m_3D)
+            {
+                m_Rendered.sortingOrder = (int)((transform.position.z + inZOffset) * -10);
+            }
+            else
+            {
+                m_Rendered.sortingOrder = (int)((transform.position.y + inYOffset) * -10);
+            }
+        }
+    }
+
+    private void Start()
+    {
+        m_Rendered = GetComponent<SpriteRenderer>();
     }
 }

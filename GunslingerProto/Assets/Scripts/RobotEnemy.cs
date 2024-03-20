@@ -14,6 +14,7 @@ public class RobotEnemy : MonoBehaviour
     [SerializeField] private float m_moveTimer = 0.0f;
     [SerializeField] private bool m_canMove = false;
     private Animator m_anim;
+    private SpriteRenderer m_renderer;
 
     void Start()
     {
@@ -22,7 +23,8 @@ public class RobotEnemy : MonoBehaviour
         m_orderScript = GetComponent<DynamicRenderOrder>();
         transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_spriteOffset;
         BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
-        m_orderScript.SetRenderOrder(-m_spriteOffset.y);
+        m_orderScript?.SetRenderOrder(-m_spriteOffset.y, m_spriteOffset.z);
+        m_renderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -105,12 +107,12 @@ public class RobotEnemy : MonoBehaviour
             }         
         }
 
-        m_orderScript.SetRenderOrder(-m_spriteOffset.y);
+        m_orderScript?.SetRenderOrder(-m_spriteOffset.y, m_spriteOffset.z);
     }
 
     public void ShiftX(float i_x)
     {
-        if(!GetComponent<SpriteRenderer>().flipX)
+        if(!m_renderer.flipX)
         {
             i_x *= -1;
         }
@@ -134,7 +136,7 @@ public class RobotEnemy : MonoBehaviour
         MusicManager.m_instance.PlayMultiShot();
         int direction = 0;
 
-        if (GetComponent<SpriteRenderer>().flipX)
+        if (m_renderer.flipX)
         {
             direction = -1;
         }
@@ -154,11 +156,13 @@ public class RobotEnemy : MonoBehaviour
                 break;
             }
 
-            if (currTile.GetOccupyingObject())
+            var obj = currTile.GetOccupyingObject();
+            if (obj)
             {
-                if (currTile.GetOccupyingObject().GetComponent<HealthBar>())
+                var bar = obj.GetComponent<HealthBar>();
+                if (bar)
                 {
-                    currTile.GetOccupyingObject().GetComponent<HealthBar>().ModifyHealth(-5.0f);
+                    bar.ModifyHealth(-5.0f);
                 }
 
                 break;
@@ -175,13 +179,13 @@ public class RobotEnemy : MonoBehaviour
 
     public void CheckFlip()
     {
-        if (BattleManager.m_instance.GetPlayer().GetPosition().x > m_curPos.x && GetComponent<SpriteRenderer>().flipX)
+        if (BattleManager.m_instance.GetPlayer().GetPosition().x > m_curPos.x && m_renderer.flipX)
         {
-            GetComponent<SpriteRenderer>().flipX = false;
+            m_renderer.flipX = false;
         }
-        else if (BattleManager.m_instance.GetPlayer().GetPosition().x < m_curPos.x && !GetComponent<SpriteRenderer>().flipX)
+        else if (BattleManager.m_instance.GetPlayer().GetPosition().x < m_curPos.x && !m_renderer.flipX)
         {
-            GetComponent<SpriteRenderer>().flipX = true;
+            m_renderer.flipX = true;
         }
     }
 

@@ -20,7 +20,8 @@ public class Player : MonoBehaviour
     private Vector3 m_currOffset;
     [SerializeField] private HealthBar m_healthBar;
     private DynamicRenderOrder m_orderScript;
-    [SerializeField] private GameObject dynamite;
+    [SerializeField] private DynamiteStick m_dynamite;
+    private SpriteRenderer m_renderer;
 
     // Start is called before the first frame update
     void Start()
@@ -28,8 +29,9 @@ public class Player : MonoBehaviour
         m_anim = GetComponent<Animator>();
         m_currOffset = m_playerOffset;
         m_orderScript = GetComponent<DynamicRenderOrder>();
-        m_orderScript.SetRenderOrder(-m_currOffset.y);
+        m_orderScript?.SetRenderOrder(-m_currOffset.y, m_currOffset.z);
         m_healthBar.Initialize();
+        m_renderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -45,7 +47,7 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
-           GameObject temp = Instantiate(dynamite, BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position, new Quaternion());
+            DynamiteStick temp = Instantiate(m_dynamite, BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position, new Quaternion());
 
             Vector2 tempVec;
             tempVec.x = 3;
@@ -53,11 +55,11 @@ public class Player : MonoBehaviour
 
             if(m_currOffset == m_flippedPlayerOffset)
             {
-                temp.GetComponent<DynamiteStick>().flipdirection();
+                temp.flipdirection();
                 tempVec.x = -3;
             }
 
-            temp.GetComponent<DynamiteStick>().SetDamagePos(m_curPos + tempVec);
+            temp.SetDamagePos(m_curPos + tempVec);
         }
     }
 
@@ -168,14 +170,14 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Tab) && !m_anim.GetBool("shouldFire"))
         {
-            if(GetComponent<SpriteRenderer>().flipX)
+            if(m_renderer.flipX)
             {
-                GetComponent<SpriteRenderer>().flipX = false;
+                m_renderer.flipX = false;
                 m_currOffset = m_playerOffset;             
             }
             else
             {
-                GetComponent<SpriteRenderer>().flipX = true;
+                m_renderer.flipX = true;
                 m_currOffset = m_flippedPlayerOffset;
             }
 
@@ -202,7 +204,7 @@ public class Player : MonoBehaviour
         BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
         m_pendingMovement = Vector3.zero;
         m_pendingPos = Vector2.zero;
-        m_orderScript.SetRenderOrder(-m_currOffset.y);
+        m_orderScript?.SetRenderOrder(-m_currOffset.y, m_currOffset.z);
     }
 
     public void FireBulltet()
@@ -229,12 +231,13 @@ public class Player : MonoBehaviour
             {
                 break;
             }
-
-            if(currTile.GetOccupyingObject())
+            var obj = currTile.GetOccupyingObject();
+            if (obj)
             {
-               if(currTile.GetOccupyingObject().GetComponent<HealthBar>())
+                var bar = obj.GetComponent<HealthBar>();
+               if (bar)
                 {
-                    currTile.GetOccupyingObject().GetComponent<HealthBar>().ModifyHealth(-1.0f);
+                    bar.ModifyHealth(-1.0f);
                 }
 
                 break;

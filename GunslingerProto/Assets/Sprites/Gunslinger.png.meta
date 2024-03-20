@@ -93,7 +93,7 @@ TextureImporter:
       213: -2391144754632050826
     second: Gunslinger_29
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -113,6 +113,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -121,9 +123,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -144,10 +146,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -199,6 +205,30 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -852,6 +882,37 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Gunslinger_0: 3415572982255965689
+      Gunslinger_1: -3448502641129099032
+      Gunslinger_10: 203078232538347627
+      Gunslinger_11: 5767973295491391330
+      Gunslinger_12: -1030900648779162478
+      Gunslinger_13: -5654451725231935517
+      Gunslinger_14: 891170631222915880
+      Gunslinger_15: 2893505504498073731
+      Gunslinger_16: 8389743019932941171
+      Gunslinger_17: -4528969365137200933
+      Gunslinger_18: 1766371274358098199
+      Gunslinger_19: 3987624911383958473
+      Gunslinger_2: -8746441953241646145
+      Gunslinger_20: 5880918027778264317
+      Gunslinger_21: 8454231131283814233
+      Gunslinger_22: -6906973596285354748
+      Gunslinger_23: -1498581332806971764
+      Gunslinger_24: 5511359135041608634
+      Gunslinger_25: 4233757526598527746
+      Gunslinger_26: -595546804196182730
+      Gunslinger_27: 4860960031734532969
+      Gunslinger_28: -5218913607117388064
+      Gunslinger_29: -2391144754632050826
+      Gunslinger_3: -3434780039525819467
+      Gunslinger_4: 3671499495056975858
+      Gunslinger_5: -4709181898688806386
+      Gunslinger_6: 392205250855901650
+      Gunslinger_7: -1464365876803852045
+      Gunslinger_8: -4682481946852336497
+      Gunslinger_9: -3319440267281293010
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

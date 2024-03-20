@@ -4,22 +4,13 @@ using UnityEngine;
 
 public class BattleGrid : MonoBehaviour
 {
+    public enum Mode {Static, East, West }
 
     [SerializeField] private Tile[] tiles;
     [SerializeField] private int rows;
     [SerializeField] private int cols;
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] private Mode m_Mode = Mode.Static;
+    private bool m_ShouldUpdate = false;
 
     public int GetRows()
     {
@@ -41,5 +32,35 @@ public class BattleGrid : MonoBehaviour
         }
 
         return tiles[num];
+    }
+
+    public void SetMode(Mode inMode)
+    {
+        m_Mode = inMode;
+
+        if(inMode != Mode.Static)
+        {
+            m_ShouldUpdate = true;
+        }
+        else
+        {
+            m_ShouldUpdate = false;
+        }
+    }
+
+    private void Update()
+    {
+        if(m_ShouldUpdate)
+        {
+            switch (m_Mode)
+            {
+                case (Mode.East):
+                    break;
+                case (Mode.West):
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 }
