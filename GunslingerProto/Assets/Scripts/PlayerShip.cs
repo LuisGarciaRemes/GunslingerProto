@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,7 +15,19 @@ public class PlayerShip : MonoBehaviour
     [SerializeField] private float m_MaxFuel = 500f;
 
     [SerializeField] private float m_CurrFuel;
+
+    public static PlayerShip ship = null;
+
+    public bool disableMovement = false;
     
+    private void Awake()
+    {
+        if (ship == null)
+        {
+            ship = this;
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -25,6 +38,9 @@ public class PlayerShip : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(disableMovement)
+            return;
+        
         Vector3 dir = Vector3.zero;
         bool useFuel = false;
         //Movement

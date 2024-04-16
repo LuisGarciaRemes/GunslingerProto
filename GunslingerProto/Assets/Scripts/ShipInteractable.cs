@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class ShipInteractable : MonoBehaviour
 {
     private bool m_ShouldCheckForInput = false;
+    protected Action m_OnUpdate = null;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -34,6 +36,11 @@ public class ShipInteractable : MonoBehaviour
             {
                 OnBackspacePressed();
             }
+        }
+
+        if (m_OnUpdate != null)
+        {
+            m_OnUpdate.Invoke();
         }
     }
 }
