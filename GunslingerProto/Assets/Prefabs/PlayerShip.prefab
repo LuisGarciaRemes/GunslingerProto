@@ -51,6 +51,7 @@ MonoBehaviour:
   m_UseRate: 1
   m_MaxFuel: 500
   m_CurrFuel: 0
+  m_Mesh: {fileID: 6699050043704134362}
 --- !u!54 &7202528166120262213
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -75,7 +76,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7202528166120262210}
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 0.81712663
   m_Height: 1.6342533

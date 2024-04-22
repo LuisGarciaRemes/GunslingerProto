@@ -15,11 +15,35 @@ public class PlayerShip : MonoBehaviour
     [SerializeField] private float m_MaxFuel = 500f;
 
     [SerializeField] private float m_CurrFuel;
+    [SerializeField] private Transform m_Mesh;
 
     public static PlayerShip ship = null;
-
-    public bool disableMovement = false;
+    private InputMode m_currInputMode = InputMode.Piloting;
+    public InputMode currInputMode
+    {
+        get { return m_currInputMode;}
+        set
+        {
+            m_currInputMode = value;
+            if (value != InputMode.Piloting)
+            {
+                m_RB.velocity = Vector3.zero;
+                m_RB.angularVelocity = Vector3.zero;
+                m_Mesh.gameObject.SetActive(false);
+            }
+            else
+            {
+                //To do -> shrink animation instead of setting off
+                m_Mesh.gameObject.SetActive(true);
+            }
+        }
+    }
     
+    public enum InputMode
+    {
+        Piloting,Orbiting,
+    }
+
     private void Awake()
     {
         if (ship == null)
@@ -38,9 +62,21 @@ public class PlayerShip : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(disableMovement)
-            return;
-        
+        //MenuInput();
+        switch (currInputMode)
+        {
+            case InputMode.Orbiting:
+                break;
+            case InputMode.Piloting:
+                Piloting();
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void Piloting()
+    {
         Vector3 dir = Vector3.zero;
         bool useFuel = false;
         //Movement
@@ -90,6 +126,16 @@ public class PlayerShip : MonoBehaviour
                 m_CurrFuel = 0f;
             }
         }
+    }
+
+    private void Orbiting()
+    {
+       
+    }
+
+    private void MenuInput()
+    {
+        
     }
 
     private bool Refuel(float inAmount)
