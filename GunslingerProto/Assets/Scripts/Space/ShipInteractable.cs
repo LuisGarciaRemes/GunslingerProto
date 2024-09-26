@@ -5,7 +5,7 @@ public class ShipInteractable : MonoBehaviour
 {
     private bool m_ShouldCheckForInput = false;
     protected Action m_OnUpdate = null;
-    protected enum ShipStatus {Orbiting,Approaching, Departing };
+    protected enum ShipStatus {Orbiting,Approaching, Departing,InterSystem };
 
     private void OnTriggerEnter(Collider other)
     {

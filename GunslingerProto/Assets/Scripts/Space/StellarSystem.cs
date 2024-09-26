@@ -23,6 +23,10 @@ public class StellarSystem : MonoBehaviour
       foreach (var planet in m_Planets)
       {
          planet.orbit.PauseOrbit(inPause);
+         foreach (var satelite in planet.satelites)
+         {
+            satelite.orbit.PauseOrbit(inPause);
+         }
       }
       m_SystemBounds.DisableUI(inPause);
    }

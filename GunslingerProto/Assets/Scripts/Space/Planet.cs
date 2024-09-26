@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Planet : ShipInteractable
@@ -6,14 +7,21 @@ public class Planet : ShipInteractable
     [SerializeField] private Orbit m_Orbit;
     [SerializeField] private float m_ApproachDistance = 2f;
     [SerializeField] private float m_RotateSpeed = 2f;
+    [SerializeField] private List<Satelite> m_Satelites = new List<Satelite>();
+    [SerializeField] private Transform m_TransitLookAt;
+    public List<Satelite> satelites => m_Satelites;
     public Orbit orbit => m_Orbit;
     private bool m_InAtmosphere = false;
     private ShipStatus m_ShipStatus = ShipStatus.Orbiting;
     public Action OnEnterAtmosphere;
     public Action OnEnterSpace;
+    private int currOrbitingBody = 0;
+    private int prevOrbitingBody = 0;
 
     private void Awake()
     {
+        currOrbitingBody = m_Satelites.Count;
+        prevOrbitingBody = m_Satelites.Count;
         m_OnUpdate += OnUpdate;
     }
 
@@ -24,6 +32,7 @@ public class Planet : ShipInteractable
             m_ShipStatus = ShipStatus.Approaching;
             //Start looking at planet
             CameraController.I.lookAtTransform = transform;
+            
             //Stop following player
             CameraController.I.currMode = CameraController.MovementMode.Follow;
 
@@ -75,6 +84,7 @@ public class Planet : ShipInteractable
             {
                 //Look at ship again
                 CameraController.I.lookAtTransform = PlayerShip.ship.transform;
+
                 //Start following player again
                 CameraController.I.currMode = CameraController.MovementMode.Static;
                 Debug.Log("[Planet] Exiting atmosphere");
@@ -90,17 +100,83 @@ public class Planet : ShipInteractable
                 }
             }
         }
+
+        if (m_ShipStatus == ShipStatus.InterSystem)
+        {
+            Vector3 prevApproach, newApproach;
+            Vector3 prevLookAt,newLookAt;
+            if (prevOrbitingBody >= m_Satelites.Count)
+            {
+                prevApproach = approachVector;
+                prevLookAt = transform.position;
+            }
+            else
+            {
+                prevApproach = ((m_Satelites[prevOrbitingBody].transform.position - orbit.centerPoint).normalized * m_Satelites[prevOrbitingBody].approachDistance) + m_Satelites[prevOrbitingBody].transform.position;
+                prevLookAt = m_Satelites[prevOrbitingBody].transform.position;
+            }
+            
+            if (currOrbitingBody >= m_Satelites.Count)
+            {
+                newApproach = approachVector;
+                newLookAt = transform.position;
+            }
+            else
+            {
+                newApproach = ((m_Satelites[currOrbitingBody].transform.position - orbit.centerPoint).normalized * m_Satelites[currOrbitingBody].approachDistance) + m_Satelites[currOrbitingBody].transform.position;
+                newLookAt = m_Satelites[currOrbitingBody].transform.position;
+            }
+            
+            m_Timer += Time.deltaTime;
+            CameraController.I.followPos  = Vector3.Slerp(prevApproach,newApproach,m_Timer/m_TotalTime);
+            m_TransitLookAt.position = Vector3.Slerp(prevLookAt,newLookAt,m_Timer/m_TotalTime);
+            CameraController.I.lookAtTransform = m_TransitLookAt;
+
+            if (m_Timer >= m_TotalTime)
+            {
+                m_ShipStatus = ShipStatus.Orbiting;
+                m_Timer = 0;
+            }
+        }
         
         //Movement
-        
-        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+        if (m_ShipStatus == ShipStatus.Orbiting && m_InAtmosphere)
         {
-            transform.Rotate(Vector3.up,m_RotateSpeed );
-        }
+            Transform rotTrans = currOrbitingBody >= m_Satelites.Count ? transform : m_Satelites[currOrbitingBody].transform;
+            
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+            {
+                rotTrans.Rotate(Vector3.up,m_RotateSpeed );
+            }
 
-        if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
-        {
-            transform.Rotate(Vector3.up,-m_RotateSpeed );
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+            {
+                rotTrans.Rotate(Vector3.up,-m_RotateSpeed );
+            }
+            
+            if (Input.GetKey(KeyCode.E))
+            {
+                prevOrbitingBody = currOrbitingBody;
+                currOrbitingBody++;
+                if (currOrbitingBody > m_Satelites.Count)
+                {
+                    currOrbitingBody = 0;
+                }
+
+                m_ShipStatus = ShipStatus.InterSystem;
+            }
+
+            if (Input.GetKey(KeyCode.Q))
+            {
+                prevOrbitingBody = currOrbitingBody;
+                currOrbitingBody--;
+                if (currOrbitingBody < 0)
+                {
+                    currOrbitingBody = m_Satelites.Count;
+                }
+
+                m_ShipStatus = ShipStatus.InterSystem;
+            }
         }
     }
 }

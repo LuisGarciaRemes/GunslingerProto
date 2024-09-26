@@ -16,6 +16,12 @@ public class Orbit : MonoBehaviour
 
     [SerializeField] private bool m_RotateClockWise;
     [SerializeField] private LineRenderer m_OrbitRenderer;
+    [SerializeField] private DrawMode m_DrawMode = DrawMode.OnStart;
+
+    private enum DrawMode
+    {
+        OnStart,OnUpdate,None
+    }
 
     private float m_Timer = 0f;
 
@@ -28,7 +34,8 @@ public class Orbit : MonoBehaviour
         m_OrbitRenderer.endWidth = .1f;
         m_OrbitRenderer.transform.SetParent(m_CenterPoint.transform.parent);
         m_OrbitRenderer.transform.position = m_CenterPoint.position;
-        DrawOrbit(100,m_XSpread,m_ZSpread);
+        if(m_DrawMode == DrawMode.OnStart)
+            DrawOrbit(100,m_XSpread,m_ZSpread);
     }
 
     // Update is called once per frame
@@ -38,6 +45,8 @@ public class Orbit : MonoBehaviour
         {
             m_Timer += Time.deltaTime * m_RotSpeed;
             OrbitAround();
+            if(m_DrawMode == DrawMode.OnUpdate)
+                DrawOrbit(100,m_XSpread,m_ZSpread);
         }
     }
 
@@ -79,7 +88,7 @@ public class Orbit : MonoBehaviour
 
             Vector3 currPos = new Vector3(x,0,z);
             
-            m_OrbitRenderer.SetPosition(currStep,currPos);
+            m_OrbitRenderer.SetPosition(currStep,currPos+ m_CenterPoint.position);
         }
     }
 }
