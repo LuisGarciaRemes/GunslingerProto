@@ -50,13 +50,16 @@ public class Planet : ShipInteractable
     {
         if (m_ShipStatus == ShipStatus.Orbiting && m_InAtmosphere)
         {
+            currOrbitingBody = m_Satelites.Count;
+            prevOrbitingBody = m_Satelites.Count;
             m_ShipStatus = ShipStatus.Departing;
             Debug.Log("[Planet] Leaving planet");
         }
     }
 
     private float m_Timer = 0;
-    private float m_TotalTime = 2f;
+    private float m_ApproachTime = 2f;
+    private float m_InterSystemApproachTime = 1f;
     private void OnUpdate()
     {
         Vector3 approachVector = ((transform.position - orbit.centerPoint).normalized * m_ApproachDistance) + transform.position;
@@ -64,9 +67,9 @@ public class Planet : ShipInteractable
         if (m_ShipStatus == ShipStatus.Approaching)
         {
             m_Timer += Time.deltaTime;
-            CameraController.I.followPos = Vector3.Slerp(CameraController.I.ogPosition,approachVector,m_Timer/m_TotalTime);
+            CameraController.I.followPos = Vector3.Slerp(CameraController.I.ogPosition,approachVector,m_Timer/m_ApproachTime);
             
-            if (m_Timer >= m_TotalTime)
+            if (m_Timer >= m_ApproachTime)
             {
                 Debug.Log("[Planet] Entering atmosphere");
                 m_ShipStatus = ShipStatus.Orbiting;
@@ -78,9 +81,9 @@ public class Planet : ShipInteractable
         if (m_ShipStatus == ShipStatus.Departing)
         {
             m_Timer += Time.deltaTime;
-            CameraController.I.followPos  = Vector3.Slerp(approachVector,CameraController.I.ogPosition,m_Timer/m_TotalTime);
+            CameraController.I.followPos  = Vector3.Slerp(approachVector,CameraController.I.ogPosition,m_Timer/m_ApproachTime);
 
-            if (m_Timer >= m_TotalTime)
+            if (m_Timer >= m_ApproachTime)
             {
                 //Look at ship again
                 CameraController.I.lookAtTransform = PlayerShip.ship.transform;
@@ -128,11 +131,11 @@ public class Planet : ShipInteractable
             }
             
             m_Timer += Time.deltaTime;
-            CameraController.I.followPos  = Vector3.Slerp(prevApproach,newApproach,m_Timer/m_TotalTime);
-            m_TransitLookAt.position = Vector3.Slerp(prevLookAt,newLookAt,m_Timer/m_TotalTime);
+            CameraController.I.followPos  = Vector3.Slerp(prevApproach,newApproach,m_Timer/m_InterSystemApproachTime);
+            m_TransitLookAt.position = Vector3.Slerp(prevLookAt,newLookAt,m_Timer/m_InterSystemApproachTime);
             CameraController.I.lookAtTransform = m_TransitLookAt;
 
-            if (m_Timer >= m_TotalTime)
+            if (m_Timer >= m_InterSystemApproachTime)
             {
                 m_ShipStatus = ShipStatus.Orbiting;
                 m_Timer = 0;
