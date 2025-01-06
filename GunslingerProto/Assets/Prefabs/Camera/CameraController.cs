@@ -1,11 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class CameraController : MonoBehaviour
 {
     
    [SerializeField] public Transform lookAtTransform;
+   [SerializeField] public DecalProjector scannerDecal;
    private MovementMode m_CurrMode = MovementMode.Static;
    public MovementMode currMode
    {

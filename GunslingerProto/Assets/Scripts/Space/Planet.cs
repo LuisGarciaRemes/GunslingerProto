@@ -145,6 +145,8 @@ public class Planet : ShipInteractable
         //Movement
         if (m_ShipStatus == ShipStatus.Orbiting && m_InAtmosphere)
         {
+            //Set scanner UI on
+            CameraController.I.scannerDecal.gameObject.SetActive(true);
             Transform rotTrans = currOrbitingBody >= m_Satelites.Count ? transform : m_Satelites[currOrbitingBody].transform;
             
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
@@ -180,6 +182,11 @@ public class Planet : ShipInteractable
 
                 m_ShipStatus = ShipStatus.InterSystem;
             }
+        }
+        else
+        {
+            //Set scanner UI off
+            CameraController.I.scannerDecal.gameObject.SetActive(false);
         }
     }
 }
