@@ -17,12 +17,15 @@ public class Planet : ShipInteractable
     public Action OnEnterSpace;
     private int currOrbitingBody = 0;
     private int prevOrbitingBody = 0;
+    private Vector3 m_ScannerOGPos = new Vector3(0f,0f,1f);
+    private float m_ScannerExtent;
 
     private void Awake()
     {
         currOrbitingBody = m_Satelites.Count;
         prevOrbitingBody = m_Satelites.Count;
         m_OnUpdate += OnUpdate;
+        m_ScannerExtent = GetComponent<Renderer>().bounds.size.y/2f;
     }
 
     protected override void OnSpacePressed()
@@ -149,6 +152,7 @@ public class Planet : ShipInteractable
             CameraController.I.scannerDecal.gameObject.SetActive(true);
             Transform rotTrans = currOrbitingBody >= m_Satelites.Count ? transform : m_Satelites[currOrbitingBody].transform;
             
+            //Rotate planet
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
             {
                 rotTrans.Rotate(Vector3.up,m_RotateSpeed );
@@ -157,6 +161,16 @@ public class Planet : ShipInteractable
             if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
             {
                 rotTrans.Rotate(Vector3.up,-m_RotateSpeed );
+            }
+            //Move scanner
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+            {
+                MoveScannerUp(.0025f);
+            }
+
+            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
+            {
+                MoveScannerDown(.0025f);
             }
             
             if (Input.GetKey(KeyCode.E))
@@ -168,6 +182,15 @@ public class Planet : ShipInteractable
                     currOrbitingBody = 0;
                 }
 
+                if (currOrbitingBody >= m_Satelites.Count)
+                {
+                    m_ScannerExtent = GetComponent<Renderer>().bounds.size.y/2f;
+                }
+                else
+                {
+                    m_ScannerExtent = m_Satelites[currOrbitingBody].GetComponent<Renderer>().bounds.size.y/2f;
+                }
+                
                 m_ShipStatus = ShipStatus.InterSystem;
             }
 
@@ -179,7 +202,16 @@ public class Planet : ShipInteractable
                 {
                     currOrbitingBody = m_Satelites.Count;
                 }
-
+                
+                if (currOrbitingBody >= m_Satelites.Count)
+                {
+                    m_ScannerExtent = GetComponent<Renderer>().bounds.size.y/2f;
+                }
+                else
+                {
+                    m_ScannerExtent = m_Satelites[currOrbitingBody].GetComponent<Renderer>().bounds.size.y/2f;
+                }
+                
                 m_ShipStatus = ShipStatus.InterSystem;
             }
         }
@@ -187,6 +219,19 @@ public class Planet : ShipInteractable
         {
             //Set scanner UI off
             CameraController.I.scannerDecal.gameObject.SetActive(false);
+            CameraController.I.scannerDecal.transform.localPosition = m_ScannerOGPos;
         }
+    }
+
+    private void MoveScannerDown(float inAmount)
+    {
+        if(CameraController.I.scannerDecal.transform.localPosition.y > -m_ScannerExtent)
+            CameraController.I.scannerDecal.transform.localPosition -= Vector3.up*inAmount;
+    }
+    
+    private void MoveScannerUp(float inAmount)
+    {
+        if(CameraController.I.scannerDecal.transform.localPosition.y < m_ScannerExtent)
+            CameraController.I.scannerDecal.transform.localPosition += Vector3.up*inAmount;
     }
 }
