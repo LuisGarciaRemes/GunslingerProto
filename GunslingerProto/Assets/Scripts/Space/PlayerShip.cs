@@ -27,7 +27,7 @@ public class PlayerShip : MonoBehaviour
             m_currInputMode = value;
             if (value != InputMode.Piloting)
             {
-                m_RB.velocity = Vector3.zero;
+                m_RB.linearVelocity = Vector3.zero;
                 m_RB.angularVelocity = Vector3.zero;
                 m_Mesh.gameObject.SetActive(false);
             }
