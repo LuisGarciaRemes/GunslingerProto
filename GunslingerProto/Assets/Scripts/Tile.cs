@@ -1,42 +1,33 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Tile : MonoBehaviour
 {
-   [SerializeField] private bool m_isVacant = true;
-   [SerializeField] private GameObject m_occupyingObject;
-    // Start is called before the first frame update
+    [SerializeField] private Vector2Int m_coord;
+    [SerializeField] private bool m_walkable = true;
+    [SerializeField] private bool m_blocksLoS;
+    [SerializeField] private GameObject m_occupyingObject;
 
-    private void Start()
+    public Vector2Int Coord => m_coord;
+    public bool Walkable => m_walkable;
+    public bool BlocksLoS => m_blocksLoS;
+    public GameObject OccupyingObject => m_occupyingObject;
+    public bool IsVacant => m_occupyingObject == null;
+
+    public void Configure(Vector2Int coord, bool walkable, bool blocksLoS)
     {
-        if(m_occupyingObject)
-        {
-            m_isVacant = false;
-        }
+        m_coord = coord;
+        m_walkable = walkable;
+        m_blocksLoS = blocksLoS;
+        name = $"({coord.x},{coord.y})";
     }
 
-    public bool IsVacant()
+    public void SetOccupyingObject(GameObject occupant)
     {
-        return m_isVacant;
-    }
-
-    public void SetOccupyingObject(GameObject i_object)
-    {
-        m_occupyingObject = i_object;
-        if (i_object)
-        {
-            m_isVacant = false;
-        }
-        else
-        {
-            m_isVacant = true;
-        }
+        m_occupyingObject = occupant;
     }
 
     public GameObject GetOccupyingObject()
     {
         return m_occupyingObject;
     }
-
 }

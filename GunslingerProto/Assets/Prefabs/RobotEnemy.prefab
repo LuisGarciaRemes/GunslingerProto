@@ -136,12 +136,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca18e7804872b364290a103b3257bceb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_cell: {x: 6, y: 2}
+  m_facing: 1
+  m_standHeight: 1.425
+  m_moveDuration: 1
+  m_team: 2
   m_healthBar: {fileID: 1482024454600853984}
-  m_curPos: {x: 6, y: 2}
-  m_spriteOffset: {x: 0.125, y: 1.425, z: 0}
-  m_moveDelay: 1
-  m_moveTimer: 0
-  m_canMove: 0
+  m_shotDamage: 5
 --- !u!114 &1482024454600853990
 MonoBehaviour:
   m_ObjectHideFlags: 0

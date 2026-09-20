@@ -1,118 +1,83 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class RobotEnemy : MonoBehaviour
+public class RobotEnemy : GridActor
 {
-    // Start is called before the first frame update
-
     [SerializeField] private HealthBar m_healthBar;
-    private DynamicRenderOrder m_orderScript;
-    [SerializeField] private Vector2 m_curPos;
-    [SerializeField] private Vector3 m_spriteOffset;
-    [SerializeField] private float m_moveDelay = 1.0f;
-    [SerializeField] private float m_moveTimer = 0.0f;
-    [SerializeField] private bool m_canMove = false;
-    private Animator m_anim;
-    private SpriteRenderer m_renderer;
+    [SerializeField] private float m_shotDamage = 5f;
 
-    void Start()
+    protected override void Awake()
     {
-        m_anim = GetComponent<Animator>();
-        m_healthBar.Initialize();
-        m_orderScript = GetComponent<DynamicRenderOrder>();
-        transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_spriteOffset;
-        BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
-        m_orderScript?.SetRenderOrder(-m_spriteOffset.y, m_spriteOffset.z);
-        m_renderer = GetComponent<SpriteRenderer>();
+        m_team = GridTeam.Enemy;
+        base.Awake();
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void Start()
     {
-        if (m_healthBar.IsDead())
+        base.Start();
+        if (m_healthBar != null)
         {
-            BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(null);
-            Destroy(this.gameObject);
+            m_healthBar.Initialize();
+        }
+    }
+
+    private void Update()
+    {
+        if (m_healthBar != null && m_healthBar.IsDead())
+        {
+            Destroy(gameObject);
+            return;
         }
 
-        if (!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && BattleManager.m_instance.GetPlayer().GetPosition().y == m_curPos.y)
+        Player player = BattleManager.m_instance != null ? BattleManager.m_instance.GetPlayer() : null;
+        if (player == null || m_anim == null)
         {
-            CheckFlip();      
+            return;
+        }
+
+        if (!m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && player.Cell.y == Cell.y)
+        {
+            FaceTowardColumn(player.Cell.x);
             m_anim.SetBool("IsFlashing", true);
             StartCoroutine(PlayWarningAfterDelay(0.5f));
         }
 
-        if (!m_canMove)
+        if (!IsBusy && !m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting") && player.Cell.y != Cell.y)
         {
-            if (m_moveTimer >= m_moveDelay)
-            {
-                m_canMove = true;
-            }
-            else
-            {
-                m_moveTimer += Time.deltaTime;
-            }
+            FaceTowardColumn(player.Cell.x);
+            SeekLineOfSight(player);
         }
-
-        if (m_canMove && !m_anim.GetBool("IsFlashing") && !m_anim.GetBool("IsShooting"))
-        {          
-            if (BattleManager.m_instance.GetPlayer().GetPosition().y != m_curPos.y)
-            {
-                CheckFlip();
-                SeekLineOfSight();            
-            }
-        }
-     
     }
 
-    void SeekLineOfSight()
+    void SeekLineOfSight(Player player)
     {
-        Vector2 movement = new Vector2(0, 0);
-
-        if (BattleManager.m_instance.GetPlayer().GetPosition().y > m_curPos.y)
+        Vector2Int movement = Vector2Int.zero;
+        if (player.Cell.y > Cell.y)
         {
             movement.y = 1;
         }
-        else if (BattleManager.m_instance.GetPlayer().GetPosition().y < m_curPos.y)
+        else if (player.Cell.y < Cell.y)
         {
             movement.y = -1;
         }
-        
-        if((BattleManager.m_instance.GetPlayer().GetPosition().x == m_curPos.x && BattleManager.m_instance.GetPlayer().GetPosition().y == m_curPos.y) || !BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsVacant())
+
+        Vector2Int next = Cell + movement;
+        if (movement != Vector2Int.zero && !CanStep(next))
         {
-            movement.y = 0;
-            switch (Random.Range(0,2))
-            {
-                case 0:
-                    movement.x = -1;
-                    break;
-                case 1:
-                    movement.x = 1;
-                    break;
-                default:
-                    break;
-            }
+            movement = Random.Range(0, 2) == 0 ? Vector2Int.left : Vector2Int.right;
         }
 
-        if (m_curPos.y + movement.y < BattleManager.m_instance.GetGrid().GetRows() && m_curPos.y + movement.y >= 0 && m_curPos.x + movement.x >= 0 && m_curPos.x + movement.x < BattleManager.m_instance.GetGrid().GetCols())
-        {
-            if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + movement).IsVacant())
-            {
-                BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(null);
-                m_curPos += movement;
-                transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_spriteOffset;
-                BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
-                StartMoveTimer();
-            }         
-        }
+        TryStep(movement);
+    }
 
-        m_orderScript?.SetRenderOrder(-m_spriteOffset.y, m_spriteOffset.z);
+    private bool CanStep(Vector2Int destination)
+    {
+        return Grid != null && Grid.CanEnter(destination, Team);
     }
 
     public void ShiftX(float i_x)
     {
-        if(!m_renderer.flipX)
+        if (m_renderer != null && !m_renderer.flipX)
         {
             i_x *= -1;
         }
@@ -127,50 +92,22 @@ public class RobotEnemy : MonoBehaviour
 
     public void StopShooting()
     {
-        m_anim.SetBool("IsShooting", false);
-        StartMoveTimer();
+        if (m_anim != null)
+        {
+            m_anim.SetBool("IsShooting", false);
+        }
     }
 
     public void Fire()
     {
-        MusicManager.m_instance.PlayMultiShot();
-        int direction = 0;
-
-        if (m_renderer.flipX)
+        if (MusicManager.m_instance != null)
         {
-            direction = -1;
-        }
-        else
-        {
-            direction = 1;
+            MusicManager.m_instance.PlayMultiShot();
         }
 
-        Tile currTile;
-
-        for (int i = (int)m_curPos.x + direction; i < BattleManager.m_instance.GetGrid().GetCols();)
-        {
-            currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, m_curPos.y));
-
-            if (!currTile)
-            {
-                break;
-            }
-
-            var obj = currTile.GetOccupyingObject();
-            if (obj)
-            {
-                var bar = obj.GetComponent<HealthBar>();
-                if (bar)
-                {
-                    bar.ModifyHealth(-5.0f);
-                }
-
-                break;
-            }
-
-            i += direction;
-        }
+        GridHitscan.FireAlongRow(Grid, Cell, Facing, m_shotDamage);
     }
+
     public void StopFlashing()
     {
         m_anim.SetBool("IsFlashing", false);
@@ -179,26 +116,27 @@ public class RobotEnemy : MonoBehaviour
 
     public void CheckFlip()
     {
-        if (BattleManager.m_instance.GetPlayer().GetPosition().x > m_curPos.x && m_renderer.flipX)
+        Player player = BattleManager.m_instance != null ? BattleManager.m_instance.GetPlayer() : null;
+        if (player != null)
         {
-            m_renderer.flipX = false;
+            FaceTowardColumn(player.Cell.x);
         }
-        else if (BattleManager.m_instance.GetPlayer().GetPosition().x < m_curPos.x && !m_renderer.flipX)
-        {
-            m_renderer.flipX = true;
-        }
-    }
-
-    private void StartMoveTimer()
-    {
-        m_moveTimer = 0.0f;
-        m_canMove = false;
     }
 
     IEnumerator PlayWarningAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
-        MusicManager.m_instance.PlayWarning();
+        if (MusicManager.m_instance != null)
+        {
+            MusicManager.m_instance.PlayWarning();
+        }
     }
 
+    protected override void OnMoveBegan()
+    {
+    }
+
+    protected override void OnMoveEnded()
+    {
+    }
 }

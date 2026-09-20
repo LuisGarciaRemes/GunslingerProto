@@ -1,20 +1,23 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Explosion : MonoBehaviour
 {
-    private Vector2 m_pos;
-    private int m_width = -1;
-    private int m_height = -1;
-    private int m_dmg = 0;
+    private Vector2Int m_pos;
+    private int m_width;
+    private int m_height;
+    private int m_dmg;
 
     public void StopAnimation()
     {
-        Destroy(this.gameObject);
+        Destroy(gameObject);
     }
 
     public void SetStats(Vector2 i_pos, int i_height, int i_width, int i_dmg)
+    {
+        SetStats(Vector2Int.RoundToInt(i_pos), i_height, i_width, i_dmg);
+    }
+
+    public void SetStats(Vector2Int i_pos, int i_height, int i_width, int i_dmg)
     {
         m_pos = i_pos;
         m_height = i_height;
@@ -24,23 +27,35 @@ public class Explosion : MonoBehaviour
 
     public void DealDamage()
     {
-        Tile currTile;
-        for (int i = (int)(m_pos.x - m_width); i <= (int)(m_pos.x + m_width); i++)
-        {
-            for (int j = (int)(m_pos.y - m_height); j <= (int)(m_pos.y + m_height); j++)
-            {
-                currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, j));
+        BattleGrid grid = BattleGrid.Instance != null
+            ? BattleGrid.Instance
+            : BattleManager.m_instance != null ? BattleManager.m_instance.GetGrid() : null;
 
-                if (currTile && currTile.GetOccupyingObject())
+        if (grid == null)
+        {
+            return;
+        }
+
+        for (int i = m_pos.x - m_width; i <= m_pos.x + m_width; i++)
+        {
+            for (int j = m_pos.y - m_height; j <= m_pos.y + m_height; j++)
+            {
+                if (!grid.TryGetTile(new Vector2Int(i, j), out Tile tile) || tile.OccupyingObject == null)
                 {
-                    var bar = currTile.GetOccupyingObject()?.GetComponent<HealthBar>();
-                    if (bar)
-                    {
-                        bar.ModifyHealth(-m_dmg);
-                    }
+                    continue;
+                }
+
+                HealthBar bar = tile.OccupyingObject.GetComponent<HealthBar>();
+                if (bar != null)
+                {
+                    bar.ModifyHealth(-m_dmg);
                 }
             }
         }
-        MusicManager.m_instance.PlayExplosion();
+
+        if (MusicManager.m_instance != null)
+        {
+            MusicManager.m_instance.PlayExplosion();
+        }
     }
 }

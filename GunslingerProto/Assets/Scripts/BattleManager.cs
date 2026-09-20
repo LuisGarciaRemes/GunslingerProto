@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BattleManager : MonoBehaviour
 {
@@ -10,16 +8,24 @@ public class BattleManager : MonoBehaviour
 
     private void Awake()
     {
-        if (m_instance == null)
+        m_instance = this;
+        if (m_grid == null)
         {
-            m_instance = this;
+            m_grid = BattleGrid.Instance;
         }
-        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (m_instance == this)
+        {
+            m_instance = null;
+        }
     }
 
     public BattleGrid GetGrid()
     {
-        return m_grid;
+        return m_grid != null ? m_grid : BattleGrid.Instance;
     }
 
     public Player GetPlayer()

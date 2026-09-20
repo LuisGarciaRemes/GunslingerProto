@@ -9,6 +9,11 @@ public class DynamicRenderOrder : MonoBehaviour
     private SpriteRenderer m_Rendered;
     public void SetRenderOrder(float inYOffset, float inZOffset)
     {
+        if (m_Rendered == null)
+        {
+            m_Rendered = GetComponent<SpriteRenderer>();
+        }
+
         if (m_Rendered)
         {
             if (m_3D)

@@ -1,61 +1,71 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class DynamiteStick : MonoBehaviour
 {
-
-    [SerializeField] private Vector2 m_velocity = new Vector2 (1.0f,13.5f);
-    private float m_time = 0.10f;
-    private Vector3 m_initPos;
-    [SerializeField] private float m_gravity = -9;
-    bool m_check = false;
+    [SerializeField] private float m_flightTime = 0.55f;
+    [SerializeField] private float m_arcHeight = 3.5f;
     [SerializeField] private float m_rotSpeed = 5;
     [SerializeField] private Explosion m_explosion;
-    private Vector2 m_damagePos = new Vector2();
     [SerializeField] private Vector3 m_explosionscale;
     [SerializeField] private Vector2 m_damageDim;
     [SerializeField] private int m_dmg = 5;
 
-    // Start is called before the first frame update
-    void Start()
+    private BattleGrid m_grid;
+    private Vector2Int m_damagePos;
+    private Vector3 m_start;
+    private Vector3 m_end;
+    private Vector3 m_up;
+    private float m_elapsed;
+    private bool m_launched;
+
+    private void Update()
     {
-        m_initPos = transform.position;
+        if (!m_launched)
+        {
+            return;
+        }
+
+        m_elapsed += Time.deltaTime;
+        float u = Mathf.Clamp01(m_elapsed / Mathf.Max(0.01f, m_flightTime));
+        Vector3 pos = Vector3.Lerp(m_start, m_end, u);
+        pos += m_up * (4f * m_arcHeight * u * (1f - u));
+        transform.position = pos;
+        transform.Rotate(0f, 0f, m_rotSpeed);
+
+        var renderer = GetComponent<SpriteRenderer>();
+        if (renderer != null)
+        {
+            renderer.enabled = true;
+        }
+
+        if (u >= 1f)
+        {
+            Explosion explosion = Instantiate(m_explosion, transform.position, Quaternion.identity);
+            explosion.SetStats(m_damagePos, (int)m_damageDim.y, (int)m_damageDim.x, m_dmg);
+            explosion.transform.localScale = m_explosionscale;
+            Destroy(gameObject);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Launch(BattleGrid grid, Vector2Int from, Vector2Int damageCell)
     {
-        if (!m_check || (m_check && transform.position.y >= m_initPos.y))
-        {
-            m_time += Time.deltaTime;
-            Vector3 newPos = new Vector3(m_initPos.x + (m_velocity.x * m_time),m_initPos.y + (m_velocity.y * m_time) + (.5f * m_gravity * (m_time * m_time)),transform.position.z);
-            transform.position = newPos;
-            
-            if(!m_check)
-            {
-                m_check = true;
-                transform.GetComponent<SpriteRenderer>().enabled = true;
-            }
-
-            transform.Rotate(new Vector3(0.0f,0.0f,m_rotSpeed));
-        }
-        else
-        {
-            Explosion temp = Instantiate(m_explosion, transform.position, new Quaternion());
-            temp.SetStats(m_damagePos,(int) m_damageDim.y, (int) m_damageDim.x, m_dmg);
-            temp.transform.localScale = m_explosionscale;
-            Destroy(this.gameObject);
-        }
+        m_grid = grid;
+        m_damagePos = damageCell;
+        m_up = grid != null ? grid.transform.up : Vector3.up;
+        m_start = grid != null ? grid.GridToWorld(from, 0.35f) : transform.position;
+        m_end = grid != null ? grid.GridToWorld(damageCell, 0.35f) : transform.position;
+        m_elapsed = 0f;
+        m_launched = true;
+        transform.position = m_start;
     }
 
     public void flipdirection()
     {
-        m_velocity.x *= -1;
+        // Kept for any leftover callers; Launch() sets travel from grid cells.
     }
 
     public void SetDamagePos(Vector2 i_pos)
     {
-        m_damagePos = i_pos;
+        m_damagePos = Vector2Int.RoundToInt(i_pos);
     }
 }

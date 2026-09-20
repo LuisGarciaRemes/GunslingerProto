@@ -1,41 +1,32 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : GridActor
 {
-    [SerializeField] private Vector2 m_curPos;
-    [SerializeField] private Vector2 m_pendingPos;
-    [SerializeField] private Vector3 m_playerOffset;
-    [SerializeField] private Vector3 m_flippedPlayerOffset;
-    [SerializeField] private float m_moveDelay = 0.5f;
     [SerializeField] private float m_fireRate = 0.5f;
-    private float m_moveTimer = 0.0f;
-    private float m_fireTimer = 0.0f;
-    private bool m_canMove = true;
-    private bool m_canFire = true;
-    private Animator m_anim;
-    private Vector3 m_pendingMovement;
-    private Vector3 m_currOffset;
+    [SerializeField] private float m_fireDamage = 1f;
+    [SerializeField] private int m_dynamiteRange = 3;
     [SerializeField] private HealthBar m_healthBar;
-    private DynamicRenderOrder m_orderScript;
     [SerializeField] private DynamiteStick m_dynamite;
-    private SpriteRenderer m_renderer;
 
-    // Start is called before the first frame update
-    void Start()
+    private float m_fireTimer;
+    private bool m_canFire = true;
+
+    protected override void Awake()
     {
-        m_anim = GetComponent<Animator>();
-        m_currOffset = m_playerOffset;
-        m_orderScript = GetComponent<DynamicRenderOrder>();
-        m_orderScript?.SetRenderOrder(-m_currOffset.y, m_currOffset.z);
-        m_healthBar.Initialize();
-        m_renderer = GetComponent<SpriteRenderer>();
+        m_team = GridTeam.Player;
+        base.Awake();
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void Start()
+    {
+        base.Start();
+        if (m_healthBar != null)
+        {
+            m_healthBar.Initialize();
+        }
+    }
+
+    private void Update()
     {
         UpdateMovement();
         UpdateFire();
@@ -45,29 +36,24 @@ public class Player : MonoBehaviour
 
     private void UpdateThrowDynamite()
     {
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (!Input.GetKeyDown(KeyCode.Q) || IsBusy || Grid == null || m_dynamite == null)
         {
-            DynamiteStick temp = Instantiate(m_dynamite, BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position, new Quaternion());
-
-            Vector2 tempVec;
-            tempVec.x = 3;
-            tempVec.y = 0;
-
-            if(m_currOffset == m_flippedPlayerOffset)
-            {
-                temp.flipdirection();
-                tempVec.x = -3;
-            }
-
-            temp.SetDamagePos(m_curPos + tempVec);
+            return;
         }
+
+        Vector2Int damageCell = Cell + new Vector2Int(GridFacingUtil.ColumnStep(Facing) * m_dynamiteRange, 0);
+        damageCell.x = Mathf.Clamp(damageCell.x, 0, Grid.Columns - 1);
+        damageCell.y = Mathf.Clamp(damageCell.y, 0, Grid.Rows - 1);
+
+        DynamiteStick stick = Instantiate(m_dynamite, Grid.GridToWorld(Cell, 0.35f), Quaternion.identity);
+        stick.Launch(Grid, Cell, damageCell);
     }
 
     public void UpdateFire()
     {
         if (m_canFire)
         {
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetKeyDown(KeyCode.Space) && !IsBusy && m_anim != null && !m_anim.GetBool("shouldFire"))
             {
                 m_canFire = false;
                 m_anim.SetBool("shouldFire", true);
@@ -89,166 +75,71 @@ public class Player : MonoBehaviour
 
     public void UpdateMovement()
     {
-        if (m_canMove && !m_anim.GetBool("shouldFire"))
+        if (IsBusy || (m_anim != null && m_anim.GetBool("shouldFire")))
         {
-            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
-            {
-                if (m_curPos.y < BattleManager.m_instance.GetGrid().GetRows() - 1)
-                {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, 1)).IsVacant())
-                    {
-                        m_anim.SetBool("shouldMove", true);
-                        m_pendingPos = new Vector2(0, 1);
-                        m_pendingMovement = BattleManager.m_instance.GetGrid().GetTile(m_curPos + m_pendingPos).transform.position + m_currOffset;
-                        m_canMove = false;
-                        MovePlayer();
-                        StopMoveAnim();
-                    }
-                }
-            }
-            else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
-            {
-                if (m_curPos.y > 0)
-                {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(0, -1)).IsVacant())
-                    {
-                        m_anim.SetBool("shouldMove", true);
-                        m_pendingPos = new Vector2(0, -1);
-                        m_pendingMovement = BattleManager.m_instance.GetGrid().GetTile(m_curPos + m_pendingPos).transform.position + m_currOffset;
-                        m_canMove = false;
-                        MovePlayer();
-                        StopMoveAnim();
-                    }
-                }
-            }
-            else if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
-            {
-                if (m_curPos.x > 0)
-                {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(-1, 0)).IsVacant())
-                    {
-                        m_anim.SetBool("shouldMove", true);
-                        m_pendingPos = new Vector2(-1, 0);
-                        m_pendingMovement = BattleManager.m_instance.GetGrid().GetTile(m_curPos + m_pendingPos).transform.position + m_currOffset;
-                        m_canMove = false;
-                        MovePlayer();
-                        StopMoveAnim();
-                    }
-                }
-            }
-            else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
-            {
-                if (m_curPos.x < BattleManager.m_instance.GetGrid().GetCols() - 1)
-                {
-                    if (BattleManager.m_instance.GetGrid().GetTile(m_curPos + new Vector2(1, 0)).IsVacant())
-                    {
-                        m_anim.SetBool("shouldMove", true);
-                        m_pendingPos = new Vector2(1, 0);
-                        m_pendingMovement = BattleManager.m_instance.GetGrid().GetTile(m_curPos + m_pendingPos).transform.position + m_currOffset;
-                        m_canMove = false;
-                        MovePlayer();
-                        StopMoveAnim();
-                    }
-                }
-            }
+            return;
         }
-        else
+
+        Vector2Int delta = Vector2Int.zero;
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
         {
-            if (m_moveTimer >= m_moveDelay)
-            {
-                m_canMove = true;
-                m_moveTimer = 0.0f;
-            }
-            else
-            {
-                m_moveTimer += Time.deltaTime;
-            }
+            delta = new Vector2Int(0, 1);
+        }
+        else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+        {
+            delta = new Vector2Int(0, -1);
+        }
+        else if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
+        {
+            delta = new Vector2Int(-1, 0);
+        }
+        else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+        {
+            delta = new Vector2Int(1, 0);
+        }
+
+        if (delta != Vector2Int.zero)
+        {
+            TryStep(delta);
         }
     }
 
     public void CheckSwitchSides()
     {
-        if (Input.GetKeyDown(KeyCode.Tab) && !m_anim.GetBool("shouldFire"))
+        if (Input.GetKeyDown(KeyCode.Tab) && !IsBusy && (m_anim == null || !m_anim.GetBool("shouldFire")))
         {
-            if(m_renderer.flipX)
-            {
-                m_renderer.flipX = false;
-                m_currOffset = m_playerOffset;             
-            }
-            else
-            {
-                m_renderer.flipX = true;
-                m_currOffset = m_flippedPlayerOffset;
-            }
-
-            transform.position = BattleManager.m_instance.GetGrid().GetTile(m_curPos).transform.position + m_currOffset;
+            ToggleFacing();
         }
     }
 
     public void StopFireAnim()
     {
-        m_anim.SetBool("shouldFire", false);
-        m_canMove = false;
+        if (m_anim != null)
+        {
+            m_anim.SetBool("shouldFire", false);
+        }
     }
 
     public void StopMoveAnim()
     {
-        m_anim.SetBool("shouldMove", false);
+        if (!IsBusy && m_anim != null)
+        {
+            m_anim.SetBool("shouldMove", false);
+        }
     }
 
     public void MovePlayer()
     {
-        BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(null);
-        transform.position = m_pendingMovement;
-        m_curPos += m_pendingPos;
-        BattleManager.m_instance.GetGrid().GetTile(m_curPos).SetOccupyingObject(this.gameObject);
-        m_pendingMovement = Vector3.zero;
-        m_pendingPos = Vector2.zero;
-        m_orderScript?.SetRenderOrder(-m_currOffset.y, m_currOffset.z);
+        // Position is tweened in GridActor. Kept for the existing animation event.
     }
 
     public void FireBulltet()
     {
-        MusicManager.m_instance.PlaySingleRifle();
-        int direction = 0;
-
-        if(m_currOffset == m_flippedPlayerOffset)
+        if (MusicManager.m_instance != null)
         {
-            direction = -1;
-        }
-        else
-        {
-            direction = 1;
+            MusicManager.m_instance.PlaySingleRifle();
         }
 
-        Tile currTile;
-
-        for (int i = (int) m_curPos.x + direction; i < BattleManager.m_instance.GetGrid().GetCols();)
-        {
-            currTile = BattleManager.m_instance.GetGrid().GetTile(new Vector2(i, m_curPos.y));
-
-            if(!currTile)
-            {
-                break;
-            }
-            var obj = currTile.GetOccupyingObject();
-            if (obj)
-            {
-                var bar = obj.GetComponent<HealthBar>();
-               if (bar)
-                {
-                    bar.ModifyHealth(-1.0f);
-                }
-
-                break;
-            }
-
-            i += direction;
-        }
-    }
-
-    public Vector2 GetPosition()
-    {
-        return m_curPos;
+        GridHitscan.FireAlongRow(Grid, Cell, Facing, m_fireDamage);
     }
 }
