@@ -15,6 +15,14 @@ public class GridLevel : ScriptableObject
     [SerializeField] private Vector2Int m_enemyMin = new Vector2Int(4, 0);
     [SerializeField] private Vector2Int m_enemyMax = new Vector2Int(7, 3);
     [SerializeField] private Vector2Int[] m_blockedCells = new Vector2Int[0];
+    [Header("Camera")]
+    [SerializeField] private Vector3 m_CameraPosition;
+    [SerializeField] private Vector3 m_CameraRotation;
+    [SerializeField] private float m_FieldOfView;
+
+    public Vector3 CameraPosition => m_CameraPosition;
+    public Vector3 CameraRotation => m_CameraRotation;
+    public float FieldOfView => m_FieldOfView;
 
     public int Columns => Mathf.Max(1, m_columns);
     public int Rows => Mathf.Max(1, m_rows);

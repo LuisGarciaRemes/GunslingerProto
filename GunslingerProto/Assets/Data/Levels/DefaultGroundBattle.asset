@@ -16,9 +16,12 @@ MonoBehaviour:
   m_rows: 4
   m_cellSize: {x: 3.2, y: 4}
   m_layout: 1
-  m_restrictTeamsToAreas: 1
+  m_restrictTeamsToAreas: 0
   m_playerMin: {x: 0, y: 0}
   m_playerMax: {x: 3, y: 3}
   m_enemyMin: {x: 4, y: 0}
   m_enemyMax: {x: 7, y: 3}
   m_blockedCells: []
+  m_CameraPosition: {x: 0, y: 13, z: -24}
+  m_CameraRotation: {x: 30, y: 0, z: 0}
+  m_FieldOfView: 42

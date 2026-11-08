@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public abstract class GridActor : MonoBehaviour
+public abstract class  GridActor : MonoBehaviour
 {
     [SerializeField] private Vector2Int m_cell;
     [SerializeField] private GridFacing m_facing = GridFacing.East;
@@ -11,7 +11,6 @@ public abstract class GridActor : MonoBehaviour
 
     private bool m_busy;
     private Coroutine m_moveRoutine;
-    private DynamicRenderOrder m_orderScript;
     protected Animator m_anim;
     protected SpriteRenderer m_renderer;
 
@@ -38,7 +37,6 @@ public abstract class GridActor : MonoBehaviour
     {
         m_anim = GetComponent<Animator>();
         m_renderer = GetComponent<SpriteRenderer>();
-        m_orderScript = GetComponent<DynamicRenderOrder>();
     }
 
     protected virtual void Start()
@@ -142,7 +140,6 @@ public abstract class GridActor : MonoBehaviour
         }
 
         transform.position = grid.GridToWorld(m_cell, m_standHeight);
-        RefreshRenderOrder();
     }
 
     protected virtual void ApplyFacingVisual()
@@ -169,10 +166,6 @@ public abstract class GridActor : MonoBehaviour
         }
     }
 
-    protected void RefreshRenderOrder()
-    {
-        m_orderScript?.SetRenderOrder(0f, 0f);
-    }
 
     private IEnumerator MoveRoutine(Vector2Int from, Vector2Int to)
     {
@@ -190,12 +183,10 @@ public abstract class GridActor : MonoBehaviour
             t += Time.deltaTime;
             float u = Mathf.Clamp01(t / duration);
             transform.position = Vector3.Lerp(start, end, u);
-            RefreshRenderOrder();
             yield return null;
         }
 
         transform.position = end;
-        RefreshRenderOrder();
         m_busy = false;
         m_moveRoutine = null;
         OnMoveEnded();

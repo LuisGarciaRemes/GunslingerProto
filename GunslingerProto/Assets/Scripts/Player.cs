@@ -81,21 +81,51 @@ public class Player : GridActor
         }
 
         Vector2Int delta = Vector2Int.zero;
-        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+
+        var layout = BattleManager.m_instance.GetLayout();
+
+        switch(BattleManager.m_instance.GetLayout())
         {
-            delta = new Vector2Int(0, 1);
-        }
-        else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
-        {
-            delta = new Vector2Int(0, -1);
-        }
-        else if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
-        {
-            delta = new Vector2Int(-1, 0);
-        }
-        else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
-        {
-            delta = new Vector2Int(1, 0);
+            case BattleLayout.Ground:
+                {
+                    if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+                    {
+                        delta = new Vector2Int(0, 1);
+                    }
+                    else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+                    {
+                        delta = new Vector2Int(0, -1);
+                    }
+                    else if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
+                    {
+                        delta = new Vector2Int(-1, 0);
+                    }
+                    else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+                    {
+                        delta = new Vector2Int(1, 0);
+                    }
+                    break;
+                }
+            case BattleLayout.ShipIntoDepth:
+                {
+                    if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+                    {
+                        delta = new Vector2Int(1, 0);
+                    }
+                    else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+                    {
+                        delta = new Vector2Int(-1, 0);
+                    }
+                    else if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
+                    {
+                        delta = new Vector2Int(0, 1);
+                    }
+                    else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+                    {
+                        delta = new Vector2Int(0, -1);
+                    }
+                    break;
+                }
         }
 
         if (delta != Vector2Int.zero)
